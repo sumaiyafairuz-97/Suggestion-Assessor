@@ -56,7 +56,7 @@ export default function Welcome() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2, duration: 0.5 }}
-          className="w-full max-w-md bg-card/80 backdrop-blur-xl p-8 rounded-2xl border border-border/50 relative overflow-hidden glow-border"
+          className="w-full max-w-md bg-card/80 backdrop-blur-xl p-8 rounded-2xl border border-border/50 relative glow-border"
         >
           <div className="absolute -top-20 -right-20 w-40 h-40 bg-primary/10 rounded-full blur-3xl" />
           <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-accent/10 rounded-full blur-3xl" />

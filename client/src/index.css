@@ -7,66 +7,63 @@
 :root {
   --font-display: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Courier New', monospace;
 
-  --background: 210 40% 98%;
-  --foreground: 222 47% 11%;
-  
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-  
-  --primary: 221 83% 53%;
-  --primary-foreground: 210 40% 98%;
-  
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222 47% 11.2%;
-  
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215 16% 47%;
-  
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222 47% 11.2%;
-  
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 221 83% 53%;
-  
-  --radius: 0.75rem;
-}
-
-.dark {
   --background: 230 25% 7%;
   --foreground: 210 40% 96%;
-  
+
   --card: 230 22% 10%;
   --card-foreground: 210 40% 96%;
-  
+  --card-border: 230 18% 18%;
+
   --popover: 230 22% 10%;
   --popover-foreground: 210 40% 96%;
-  
+  --popover-border: 230 18% 18%;
+
   --primary: 199 89% 48%;
   --primary-foreground: 230 25% 7%;
-  
+  --primary-border: hsl(199 89% 38%);
+
   --secondary: 230 18% 16%;
   --secondary-foreground: 210 40% 92%;
-  
+  --secondary-border: hsl(230 18% 22%);
+
   --muted: 230 18% 16%;
   --muted-foreground: 215 20% 55%;
-  
+  --muted-border: hsl(230 18% 22%);
+
   --accent: 265 70% 60%;
   --accent-foreground: 210 40% 96%;
-  
+  --accent-border: hsl(265 70% 50%);
+
   --destructive: 0 62.8% 50%;
   --destructive-foreground: 210 40% 98%;
-  
+  --destructive-border: hsl(0 62.8% 40%);
+
   --border: 230 18% 18%;
   --input: 230 18% 18%;
   --ring: 199 89% 48%;
+
+  --radius: 0.75rem;
+
+  --chart-1: 199 89% 48%;
+  --chart-2: 265 70% 60%;
+  --chart-3: 160 60% 45%;
+  --chart-4: 30 80% 55%;
+  --chart-5: 340 65% 55%;
+
+  --sidebar: 230 25% 9%;
+  --sidebar-foreground: 210 40% 92%;
+  --sidebar-border: 230 18% 16%;
+  --sidebar-ring: 199 89% 48%;
+  --sidebar-primary: 199 89% 48%;
+  --sidebar-primary-foreground: 230 25% 7%;
+  --sidebar-primary-border: hsl(199 89% 38%);
+  --sidebar-accent: 230 18% 16%;
+  --sidebar-accent-foreground: 210 40% 92%;
+  --sidebar-accent-border: hsl(230 18% 22%);
 }
 
 @layer base {
@@ -115,7 +112,7 @@
 .glow-border::after {
   content: '';
   position: absolute;
-  inset: -1px;
+  inset: 0;
   border-radius: inherit;
   padding: 1px;
   background: linear-gradient(135deg, hsl(199 89% 48% / 0.3), hsl(265 70% 60% / 0.3), hsl(199 89% 48% / 0.1));
@@ -123,6 +120,7 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+  z-index: 1;
 }
 
 .futuristic-gradient {

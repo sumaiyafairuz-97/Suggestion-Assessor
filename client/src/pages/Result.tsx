@@ -138,7 +138,7 @@ function ScoreRing({ score, isRecommended }: { score: number; isRecommended: boo
     <div className="flex flex-col items-center gap-3">
       <div className="relative">
         <svg width="160" height="160" viewBox="0 0 160 160" style={{ filter: glowColor }}>
-          <circle cx="80" cy="80" r={radius} fill="none" stroke="hsl(230 18% 16%)" strokeWidth="8" />
+          <circle cx="80" cy="80" r={radius} fill="none" className="stroke-secondary" strokeWidth="8" />
           <motion.circle
             cx="80"
             cy="80"
