@@ -275,7 +275,12 @@ export default function Explore() {
             <div className="mt-6 pt-6 border-t border-border/20">
               <div className="flex items-center justify-between text-xs text-muted-foreground/60">
                 <span>Passive</span>
-                <div className="flex-1 mx-4 h-1.5 rounded-full shimmer-bar" />
+                <div
+                  className="flex-1 mx-4 h-1.5 rounded-full"
+                  style={{
+                    background: "linear-gradient(90deg, rgb(100 116 139) 0%, rgb(59 130 246) 33%, rgb(139 92 246) 66%, rgb(245 158 11) 100%)"
+                  }}
+                />
                 <span>Proactive</span>
               </div>
             </div>
