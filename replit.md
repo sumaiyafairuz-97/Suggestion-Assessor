@@ -2,7 +2,12 @@
 
 ## Overview
 
-EVEE Suggestion Fit Finder is an internal decision-support tool for product managers and designers. It helps teams evaluate whether a given use case is a good candidate for an AI-powered suggestion in their product. Users go through a guided quiz flow, answering questions about their use case (trigger clarity, impact, nature of help needed, etc.), and the system calculates a score, determines a suggestion category (e.g., "Next Best Action", "Conversational Guidance", "Risk Guardrail"), and provides a recommendation with reasoning.
+EVEE Suggestion Fit Finder is an internal decision-support tool for product managers and designers. It helps teams evaluate whether a given use case is a good candidate for an AI-powered suggestion in their product. Users go through a guided quiz flow, answering questions about their use case (trigger clarity, impact, nature of help needed, etc.), and the system calculates a score, determines a suggestion category, and provides a recommendation with reasoning.
+
+### Suggestion Categories (9 total)
+**Core categories (6):** Next Best Action, Conversational Guidance, Intelligent Contextual Insight, Risk & Compliance Guardrail, Real-Time Call Health Indicator, Post-Call Coaching Insight
+
+**Extended categories (3, gated — require ≥3 tag hits to surface):** Preventive Intervention, Opportunity Amplification, Knowledge Bridging. These only appear when user answers strongly support them; otherwise the system falls back to the core six or "not a fit."
 
 The app follows a simple flow: Welcome → Quiz → Result, with a History page to review past assessments.
 
