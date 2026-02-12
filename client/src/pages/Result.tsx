@@ -1,15 +1,119 @@
 import { useRoute, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { Loader2, ArrowRight, CheckCircle, XCircle, RefreshCcw, FileText, Share2 } from "lucide-react";
+import { Loader2, CheckCircle, XCircle, RefreshCcw, Share2, Sparkles, AlertTriangle, MessageSquareText, BrainCircuit, Activity, BookOpen, Send, Info } from "lucide-react";
 import Layout from "@/components/Layout";
 import { useAssessment } from "@/hooks/use-assessments";
 import { cn } from "@/lib/utils";
+
+import nbaImage from "@assets/Next_Best_Action_(NBA)_Card__1770888912321.png";
+import conversationalImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
+import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
+import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
+import healthImage from "@assets/Real-Time_Call_Health_Indicator_1770888912322.png";
+import coachingImage from "@assets/Post‑Call_Coaching_Insight_1770888912322.png";
+
+function VisualPreview({ visualType, category }: { visualType: string; category: string }) {
+  const imageMap: Record<string, string> = {
+    action_card: nbaImage,
+    phrasing_bubble: conversationalImage,
+    insight_panel: insightImage,
+    alert: riskImage,
+    health_gauge: healthImage,
+    coaching_card: coachingImage,
+  };
+
+  const image = imageMap[visualType];
+
+  if (image) {
+    return (
+      <div className="flex flex-col items-center gap-4">
+        <img
+          src={image}
+          alt={`${category} UI example`}
+          className="w-full max-w-lg rounded-xl border border-border/50 shadow-md"
+          data-testid={`img-preview-${visualType}`}
+        />
+        <p className="text-xs text-muted-foreground text-center">
+          Example of how a <span className="font-medium text-foreground">{category}</span> appears in-product
+        </p>
+      </div>
+    );
+  }
+
+  return null;
+}
+
+function ResultDetails({ category, isRecommended }: { category: string; isRecommended: boolean }) {
+  if (!isRecommended) {
+    return (
+      <div className="space-y-4 text-muted-foreground">
+        <div className="flex items-start gap-3">
+          <Info className="w-5 h-5 mt-0.5 text-amber-500 shrink-0" />
+          <div>
+            <p className="font-medium text-foreground mb-1">Consider these alternatives instead</p>
+            <ul className="space-y-2 text-sm">
+              <li>Static knowledge base articles or documentation</li>
+              <li>Standard UI elements (tooltips, info banners)</li>
+              <li>Pre-built workflow templates</li>
+              <li>Training materials or onboarding guides</li>
+            </ul>
+          </div>
+        </div>
+        <p className="text-sm leading-relaxed">
+          Not every use case needs AI. Sometimes the best solution is good design, clear documentation, or well-structured tooling.
+        </p>
+      </div>
+    );
+  }
+
+  const details: Record<string, { when: string; value: string }> = {
+    "Next Best Action": {
+      when: "At a clear decision point where the specialist needs to choose a next step.",
+      value: "Reduces decision fatigue and improves resolution speed by surfacing the most relevant action."
+    },
+    "Conversational Guidance": {
+      when: "When emotion, confusion, or sensitive language is detected in the conversation.",
+      value: "Helps specialists navigate difficult moments with empathy and clarity, improving customer reassurance."
+    },
+    "Intelligent Contextual Insight": {
+      when: "When multiple data points combine into a meaningful pattern that requires interpretation.",
+      value: "Turns raw data into understanding so specialists can approach the customer with the right strategy."
+    },
+    "Risk & Compliance Guardrail": {
+      when: "When required steps are missing or a compliance/risk threshold is crossed.",
+      value: "Prevents costly errors and protects both the customer and the organization from risk."
+    },
+    "Real-Time Call Health Indicator": {
+      when: "When sentiment or interaction quality trends negatively during a live conversation.",
+      value: "Gives specialists a chance to course-correct before the interaction deteriorates further."
+    },
+    "Post-Call Coaching Insight": {
+      when: "After the interaction is complete, during reflection or review.",
+      value: "Supports continuous improvement and learning through actionable, personalized feedback."
+    }
+  };
+
+  const detail = details[category] || { when: "Based on contextual triggers.", value: "Improves specialist effectiveness and customer outcomes." };
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="bg-muted/30 rounded-xl p-5 border border-border/30">
+        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">When it should appear</p>
+        <p className="text-sm text-foreground leading-relaxed">{detail.when}</p>
+      </div>
+      <div className="bg-muted/30 rounded-xl p-5 border border-border/30">
+        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">What value it delivers</p>
+        <p className="text-sm text-foreground leading-relaxed">{detail.value}</p>
+      </div>
+    </div>
+  );
+}
 
 export default function Result() {
   const [_, params] = useRoute("/result/:id");
   const [__, setLocation] = useLocation();
   const id = params ? parseInt(params.id) : 0;
-  
+
   const { data: assessment, isLoading, error } = useAssessment(id);
 
   if (isLoading) {
@@ -27,10 +131,11 @@ export default function Result() {
     return (
       <Layout>
         <div className="text-center py-20">
-          <h2 className="text-2xl font-bold mb-4">Assessment not found</h2>
-          <button 
+          <h2 className="text-2xl font-bold mb-4" data-testid="text-not-found">Assessment not found</h2>
+          <button
             onClick={() => setLocation("/")}
             className="text-primary hover:underline"
+            data-testid="link-start-new"
           >
             Start new assessment
           </button>
@@ -40,14 +145,14 @@ export default function Result() {
   }
 
   const { isRecommended, category, score, reasoning } = assessment;
+  const visualType = (assessment as any).visualType || "insight_panel";
 
-  // Determine styles based on recommendation status
-  const theme = isRecommended 
+  const theme = isRecommended
     ? {
         icon: CheckCircle,
         color: "text-emerald-600",
-        bg: "bg-emerald-50",
-        border: "border-emerald-100",
+        bg: "bg-emerald-50 dark:bg-emerald-950/30",
+        border: "border-emerald-200 dark:border-emerald-800/50",
         gradient: "from-emerald-500/20 to-teal-500/20",
         title: "Recommended Candidate",
         sub: `This use case is a strong fit for ${category}`
@@ -55,8 +160,8 @@ export default function Result() {
     : {
         icon: XCircle,
         color: "text-amber-600",
-        bg: "bg-amber-50",
-        border: "border-amber-100",
+        bg: "bg-amber-50 dark:bg-amber-950/30",
+        border: "border-amber-200 dark:border-amber-800/50",
         gradient: "from-amber-500/20 to-orange-500/20",
         title: "Not a Strong Fit",
         sub: "Consider alternative approaches"
@@ -67,79 +172,77 @@ export default function Result() {
   return (
     <Layout>
       <div className="max-w-4xl mx-auto pb-12">
-        {/* Header Section */}
         <div className="text-center mb-12 space-y-4">
-            <h1 className="text-3xl font-display font-bold text-foreground">{assessment.title}</h1>
-            <p className="text-muted-foreground text-lg">{assessment.description || "No description provided"}</p>
+          <h1 className="text-3xl font-display font-bold text-foreground" data-testid="text-assessment-title">{assessment.title}</h1>
+          <p className="text-muted-foreground text-lg" data-testid="text-assessment-desc">{assessment.description || "No description provided"}</p>
         </div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="grid gap-8 md:grid-cols-5"
         >
-          {/* Main Result Card */}
           <div className="md:col-span-3 space-y-6">
             <div className={cn(
-              "rounded-3xl p-8 border-2 shadow-xl shadow-black/5 overflow-hidden relative",
+              "rounded-2xl p-8 border shadow-sm relative",
               theme.bg, theme.border
             )}>
-              {/* Decorative gradient blob */}
               <div className={cn("absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl bg-gradient-to-br opacity-50 pointer-events-none", theme.gradient)} />
 
               <div className="relative z-10 flex flex-col h-full justify-between gap-8">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <Icon className={cn("w-8 h-8", theme.color)} />
-                    <span className={cn("font-bold tracking-tight text-lg uppercase", theme.color)}>
+                    <Icon className={cn("w-7 h-7", theme.color)} />
+                    <span className={cn("font-bold tracking-tight text-sm uppercase", theme.color)} data-testid="text-recommendation-status">
                       {theme.title}
                     </span>
                   </div>
-                  
-                  <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+
+                  <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3" data-testid="text-category">
                     {isRecommended ? category : "Consider Alternatives"}
                   </h2>
-                  
-                  <p className="text-lg text-foreground/80 leading-relaxed">
+
+                  <p className="text-base text-foreground/80 leading-relaxed">
                     {theme.sub}
                   </p>
                 </div>
 
-                <div className="space-y-4">
-                  <h3 className="font-semibold text-foreground uppercase tracking-wider text-sm">Why this result?</h3>
-                  <div className="p-4 bg-white/60 backdrop-blur rounded-xl border border-black/5 text-foreground">
+                <div className="space-y-3">
+                  <h3 className="font-semibold text-foreground uppercase tracking-wider text-xs">Why this result</h3>
+                  <div className="p-4 bg-background/60 backdrop-blur rounded-xl border border-border/30 text-sm text-foreground leading-relaxed" data-testid="text-reasoning">
                     {reasoning || "Based on your responses, this use case matches our criteria for this category."}
                   </div>
                 </div>
+
+                <ResultDetails category={category || ""} isRecommended={isRecommended} />
               </div>
             </div>
 
-            {/* Example Card (only if recommended) */}
             {isRecommended && (
-              <div className="bg-card rounded-2xl p-8 border shadow-sm">
-                <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-primary" />
-                  What this looks like
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="bg-card rounded-2xl p-8 border shadow-sm"
+              >
+                <h3 className="text-lg font-bold mb-6 flex items-center gap-2" data-testid="text-visual-heading">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                  What this looks like in-product
                 </h3>
-                <div className="bg-muted/50 rounded-xl p-6 font-mono text-sm text-muted-foreground leading-relaxed border border-border/50">
-                  {/* Placeholder example text */}
-                  "This suggestion would appear in the sidebar when the user navigates to the cancellation page. It would interpret the user's account tenure and suggest a specific retention offer based on their history."
-                </div>
-              </div>
+                <VisualPreview visualType={visualType} category={category || ""} />
+              </motion.div>
             )}
           </div>
 
-          {/* Sidebar / Stats */}
           <div className="md:col-span-2 space-y-6">
-            {/* Score Card */}
             <div className="bg-card rounded-2xl p-6 border shadow-sm">
-              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Fit Score</h3>
-              <div className="flex items-end gap-2 mb-2">
-                <span className="text-6xl font-display font-bold text-foreground">{score}</span>
-                <span className="text-xl text-muted-foreground font-medium mb-2">/ 100</span>
+              <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4">Fit Score</h3>
+              <div className="flex items-end gap-2 mb-3">
+                <span className="text-5xl font-display font-bold text-foreground" data-testid="text-score">{score}</span>
+                <span className="text-lg text-muted-foreground font-medium mb-1">/ 100</span>
               </div>
               <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
-                <motion.div 
+                <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${score}%` }}
                   transition={{ delay: 0.5, duration: 1 }}
@@ -148,19 +251,22 @@ export default function Result() {
               </div>
             </div>
 
-            {/* Action Card */}
             <div className="bg-card rounded-2xl p-6 border shadow-sm space-y-4">
-              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Next Steps</h3>
-              
-              <button 
+              <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Next Steps</h3>
+
+              <button
                 onClick={() => setLocation("/")}
                 className="w-full py-3 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/25"
+                data-testid="button-new-evaluation"
               >
                 <RefreshCcw className="w-4 h-4" />
                 Start New Evaluation
               </button>
 
-              <button className="w-full py-3 rounded-xl font-medium bg-secondary text-foreground hover:bg-secondary/80 transition-all flex items-center justify-center gap-2">
+              <button
+                className="w-full py-3 rounded-xl font-medium bg-secondary text-foreground hover:bg-secondary/80 transition-all flex items-center justify-center gap-2"
+                data-testid="button-share"
+              >
                 <Share2 className="w-4 h-4" />
                 Share Result
               </button>

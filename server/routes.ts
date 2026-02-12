@@ -286,7 +286,8 @@ export async function registerRoutes(
     
     res.json({
         ...assessment,
-        example: result.example
+        example: result.example,
+        visualType: result.visualType
     });
   });
 

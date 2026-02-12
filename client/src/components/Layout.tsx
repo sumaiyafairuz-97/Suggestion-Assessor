@@ -14,7 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <LayoutGrid className="h-5 w-5 text-primary-foreground" />
               </div>
               <span className="hidden font-display text-lg font-bold sm:inline-block tracking-tight text-foreground">
-                EVEE <span className="text-muted-foreground font-normal">Add Personalization</span>
+                EVEE <span className="text-muted-foreground font-normal">Suggestion Fit Finder</span>
               </span>
             </div>
           </Link>
