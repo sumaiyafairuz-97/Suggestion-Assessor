@@ -1,0 +1,155 @@
+import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, Loader2, CheckCircle2 } from "lucide-react";
+import Layout from "@/components/Layout";
+import { useQuestions, useCreateAssessment } from "@/hooks/use-assessments";
+import { QuizCard } from "@/components/QuizCard";
+
+export default function Quiz() {
+  const [location, setLocation] = useLocation();
+  const searchParams = new URLSearchParams(window.location.search);
+  const title = decodeURIComponent(searchParams.get("title") || "");
+  const description = decodeURIComponent(searchParams.get("desc") || "");
+
+  // Redirect if no title provided (basic protection)
+  useEffect(() => {
+    if (!title) setLocation("/");
+  }, [title, setLocation]);
+
+  const { data: questions, isLoading: isLoadingQuestions } = useQuestions();
+  const { mutate: createAssessment, isPending: isSubmitting } = useCreateAssessment();
+
+  const [currentStep, setCurrentStep] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+
+  const totalSteps = questions?.length || 0;
+  const currentQuestion = questions?.[currentStep];
+  const progress = totalSteps > 0 ? ((currentStep + 1) / totalSteps) * 100 : 0;
+
+  const handleSelectOption = (optionId: string) => {
+    if (!currentQuestion) return;
+    setAnswers(prev => ({ ...prev, [currentQuestion.id]: optionId }));
+    
+    // Auto-advance after small delay for smoother feel
+    setTimeout(() => {
+        if (currentStep < totalSteps - 1) {
+            setCurrentStep(prev => prev + 1);
+        }
+    }, 250);
+  };
+
+  const handleNext = () => {
+    if (currentStep < totalSteps - 1) {
+      setCurrentStep(prev => prev + 1);
+    }
+  };
+
+  const handleBack = () => {
+    if (currentStep > 0) {
+      setCurrentStep(prev => prev - 1);
+    }
+  };
+
+  const handleSubmit = () => {
+    createAssessment({
+      title,
+      description,
+      responses: answers,
+    }, {
+      onSuccess: (data) => {
+        setLocation(`/result/${data.id}`);
+      }
+    });
+  };
+
+  const isLastStep = currentStep === totalSteps - 1;
+  const canProceed = currentQuestion && answers[currentQuestion.id];
+
+  if (isLoadingQuestions) {
+    return (
+      <Layout>
+        <div className="flex h-[60vh] items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        </div>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout>
+      <div className="max-w-4xl mx-auto flex flex-col min-h-[70vh]">
+        {/* Progress Header */}
+        <div className="mb-12 space-y-4">
+          <div className="flex items-center justify-between text-sm font-medium text-muted-foreground">
+            <span>Question {currentStep + 1} of {totalSteps}</span>
+            <span>{Math.round(progress)}% Complete</span>
+          </div>
+          <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
+            <motion.div 
+              className="h-full bg-primary"
+              initial={{ width: 0 }}
+              animate={{ width: `${progress}%` }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
+            />
+          </div>
+        </div>
+
+        {/* Question Card Area */}
+        <div className="flex-1 flex flex-col justify-center">
+            <AnimatePresence mode="wait">
+                {currentQuestion && (
+                <QuizCard 
+                    key={currentQuestion.id}
+                    question={currentQuestion}
+                    selectedOptionId={answers[currentQuestion.id]}
+                    onSelect={handleSelectOption}
+                />
+                )}
+            </AnimatePresence>
+        </div>
+
+        {/* Navigation Actions */}
+        <div className="mt-12 flex items-center justify-between pt-8 border-t">
+          <button
+            onClick={handleBack}
+            disabled={currentStep === 0}
+            className="flex items-center px-6 py-3 rounded-xl font-medium text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-30 disabled:hover:bg-transparent transition-all"
+          >
+            <ChevronLeft className="w-5 h-5 mr-2" />
+            Back
+          </button>
+
+          {isLastStep ? (
+            <button
+              onClick={handleSubmit}
+              disabled={!canProceed || isSubmitting}
+              className="flex items-center px-8 py-3 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary/25 transition-all"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                  Analyzing...
+                </>
+              ) : (
+                <>
+                  View Results
+                  <CheckCircle2 className="w-5 h-5 ml-2" />
+                </>
+              )}
+            </button>
+          ) : (
+            <button
+              onClick={handleNext}
+              disabled={!canProceed}
+              className="flex items-center px-6 py-3 rounded-xl font-medium text-foreground bg-secondary hover:bg-secondary/80 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            >
+              Next
+              <ChevronRight className="w-5 h-5 ml-2" />
+            </button>
+          )}
+        </div>
+      </div>
+    </Layout>
+  );
+}
