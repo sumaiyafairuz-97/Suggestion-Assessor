@@ -59,14 +59,26 @@ const QUESTIONS: Question[] = [
     ]
   },
   {
-    id: "user_experience_level",
-    text: "Who benefits most from this guidance?",
+    id: "specialist_variability",
+    text: "Does the value of this guidance change based on specialist experience?",
+    subtext: "Personalization strengthens the candidacy of a suggestion.",
     type: "single_choice",
     options: [
-      { id: "novice", label: "New specialists (reduces training gap)", value: 8 },
-      { id: "expert", label: "Experts (reduces fatigue/memory load)", value: 8 },
-      { id: "everyone", label: "Everyone (critical process step)", value: 10 },
-      { id: "no_one", label: "It might be distracting", value: -10 },
+      { id: "highly_variable", label: "Critical for new hires, optional for experts", value: 10, tags: ["personalization"] },
+      { id: "universal_value", label: "Universally valuable (e.g., safety/compliance)", value: 8 },
+      { id: "interference_risk", label: "Might interfere with an expert's flow", value: 2 },
+    ]
+  },
+  {
+    id: "customer_outcome_clarity",
+    text: "What is the primary customer benefit?",
+    subtext: "AI suggestions should explicitly advance customer outcomes.",
+    type: "single_choice",
+    options: [
+      { id: "faster_resolution", label: "Clearer and faster resolution", value: 10, tags: ["next_best_action"] },
+      { id: "reduced_frustration", label: "Reduced frustration or anxiety", value: 9, tags: ["conversational_guidance"] },
+      { id: "increased_confidence", label: "Increased confidence in the process", value: 8, tags: ["contextual_insight"] },
+      { id: "operational_only", label: "Operational efficiency only", value: 5 },
     ]
   },
   {
@@ -78,6 +90,16 @@ const QUESTIONS: Question[] = [
       { id: "complex_synthesis", label: "Yes, it synthesizes multiple signals", value: 9, tags: ["contextual_insight", "real_time_health"] },
       { id: "simple_lookup", label: "No, it's a direct 1:1 mapping (If A, then B)", value: 7 },
       { id: "no_data", label: "No data required", value: 5 },
+    ]
+  },
+  {
+    id: "timeliness",
+    text: "How time-sensitive is this guidance?",
+    type: "single_choice",
+    options: [
+      { id: "critical_moment", label: "Crucial to have at the exact decision moment", value: 10 },
+      { id: "within_workflow", label: "Useful anytime during the specific workflow", value: 7 },
+      { id: "anytime", label: "Can be reviewed at the end of the day", value: 4, tags: ["post_call_coaching"] },
     ]
   }
 ];
@@ -104,13 +126,14 @@ function evaluateAssessment(responses: Record<string, string>) {
     }
   });
 
-  const maxPossibleScore = 57; // Sum of max values of all 6 questions
+  const maxPossibleScore = 77; // Sum of max values of all 8 questions
   const normalizedScore = (score / maxPossibleScore) * 100;
   
   let isRecommended = normalizedScore > 50; // Threshold for recommendation
   let category = "Information / Tooling"; // Default fallback
   let reasoning = "This use case appears to be more informational than directional.";
   let example = "Show a static card with the relevant account details.";
+  let visualType = "insight_panel";
 
   // 2. Determine Category based on dominant tags
   if (isRecommended) {
@@ -123,41 +146,49 @@ function evaluateAssessment(responses: Record<string, string>) {
         category = "Next Best Action";
         reasoning = "This fits 'Next Best Action' because it involves a clear trigger and a specific recommended step that improves resolution or efficiency.";
         example = "Trigger: Customer mentions 'login issue'. Suggestion: 'Offer guided password reset via mobile app'.";
+        visualType = "action_card";
         break;
       case "risk_guardrail":
         category = "Risk & Compliance Guardrail";
         reasoning = "This fits 'Risk Guardrail' because preventing this omission is critical for compliance or avoiding negative outcomes.";
         example = "Trigger: Specialist prepares to close call without verification. Suggestion: 'Pause – Verification missing. Verify DOB before proceeding.'";
+        visualType = "alert";
         break;
       case "conversational_guidance":
         category = "Conversational Guidance";
         reasoning = "This fits 'Conversational Guidance' because it helps with phrasing, empathy, or managing difficult emotional moments.";
         example = "Trigger: Frustrated sentiment detected. Suggestion: 'I know this is frustrating. Let’s work through this step-by-step together.'";
+        visualType = "phrasing_bubble";
         break;
       case "contextual_insight":
         category = "Intelligent Contextual Insight";
         reasoning = "This fits 'Contextual Insight' because it synthesizes multiple data points to help the specialist understand 'what this means' rather than just 'what it is'.";
         example = "Trigger: Recurring fee questions + low digital usage. Insight: 'Customer likely needs a visual breakdown, not just a policy explanation.'";
+        visualType = "insight_panel";
         break;
       case "real_time_health":
         category = "Real-Time Call Health Indicator";
         reasoning = "This fits 'Real-Time Health' because it monitors the interaction's quality or sentiment trends.";
         example = "Trigger: Prolonged silence or negative sentiment trend. Indicator: 'Sentiment is dropping. Consider checking in on the customer.'";
+        visualType = "health_gauge";
         break;
       case "post_call_coaching":
         category = "Post-Call Coaching Insight";
         reasoning = "This fits 'Post-Call Coaching' because it offers reflective value after the interaction is complete.";
         example = "Trigger: Call complete. Insight: 'Great job handling the objection! Next time, try acknowledging the concern before explaining the policy.'";
+        visualType = "coaching_card";
         break;
       default:
         category = "General AI Assistance";
         reasoning = "This use case is strong, but spans multiple categories.";
         example = "A context-aware prompt helping the user navigate the workflow.";
+        visualType = "insight_panel";
     }
   } else {
     reasoning = "This use case lacks a clear trigger, actionable outcome, or sufficient value to warrant an AI suggestion. It might be better served by static information, documentation, or standard UI elements.";
     category = "Not Recommended for AI Suggestion";
     example = null;
+    visualType = "insight_panel";
   }
 
   return {
@@ -165,7 +196,8 @@ function evaluateAssessment(responses: Record<string, string>) {
     isRecommended,
     category,
     reasoning,
-    example
+    example,
+    visualType
   };
 }
 
@@ -212,14 +244,13 @@ export async function registerRoutes(
         category: result.category,
         isRecommended: result.isRecommended,
         reasoning: result.reasoning
-        // Example is part of the result payload but not stored in this simplified schema
-        // You could add an 'example' column if needed, but 'reasoning' covers "Why"
       });
       
-      // Return combined DB object + transient result data (like example)
+      // Return combined DB object + transient result data (like example and visualType)
       res.status(201).json({
         ...assessment,
-        example: result.example
+        example: result.example,
+        visualType: result.visualType
       });
       
     } catch (err) {
