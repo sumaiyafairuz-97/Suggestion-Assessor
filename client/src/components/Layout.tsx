@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { LayoutGrid, PlusCircle, History } from "lucide-react";
+import eveeLogo from "@assets/evee-logo.png";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -10,9 +11,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="container flex h-16 items-center px-4 md:px-6 max-w-7xl mx-auto">
           <Link href="/">
             <div className="mr-8 flex items-center space-x-2 cursor-pointer group">
-              <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/25 transition-transform group-hover:scale-105">
-                <LayoutGrid className="h-5 w-5 text-primary-foreground" />
-              </div>
+              <img src={eveeLogo} alt="EVEE Logo" className="h-8 w-8 rounded-lg transition-transform group-hover:scale-105" />
               <span className="hidden font-display text-lg font-bold sm:inline-block tracking-tight text-foreground">
                 EVEE <span className="text-muted-foreground font-normal">Suggestion Fit Finder</span>
               </span>
