@@ -11,6 +11,9 @@ import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.p
 import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
 import healthImage from "@assets/Real-Time_Call_Health_Indicator_1770888912322.png";
 import coachingImage from "@assets/Post‑Call_Coaching_Insight_1770888912322.png";
+import preventiveImage from "@assets/Preventive_Intervention_Card.png";
+import opportunityImage from "@assets/Opportunity_Amplification_Card.png";
+import knowledgeImage from "@assets/Knowledge_Bridging_Card.png";
 
 function VisualPreview({ visualType, category }: { visualType: string; category: string }) {
   const imageMap: Record<string, string> = {
@@ -20,6 +23,9 @@ function VisualPreview({ visualType, category }: { visualType: string; category:
     alert: riskImage,
     health_gauge: healthImage,
     coaching_card: coachingImage,
+    preventive_shield: preventiveImage,
+    opportunity_spark: opportunityImage,
+    knowledge_book: knowledgeImage,
   };
 
   const image = imageMap[visualType];
@@ -90,6 +96,18 @@ function ResultDetails({ category, isRecommended }: { category: string; isRecomm
     "Post-Call Coaching Insight": {
       when: "After the interaction is complete, during reflection or review.",
       value: "Supports continuous improvement and learning through actionable, personalized feedback."
+    },
+    "Preventive Intervention": {
+      when: "When early signals suggest a negative outcome is likely — such as escalation, repeat contact, or erosion of trust.",
+      value: "Intervenes before harm occurs, reducing escalations and repeat contacts while preserving trust."
+    },
+    "Opportunity Amplification": {
+      when: "After the core issue is resolved and an opportunity to meaningfully improve the customer's experience is detected.",
+      value: "Elevates the interaction beyond baseline resolution, leaving the customer with a better outcome — framed as their benefit, not a sales motion."
+    },
+    "Knowledge Bridging": {
+      when: "When a specialist encounters a complex, updated, or infrequently used policy or process during a live interaction.",
+      value: "Fills gaps in recall or training in real time, ensuring accurate guidance without requiring the specialist to search manually."
     }
   };
 

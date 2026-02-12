@@ -17,8 +17,8 @@ const QUESTIONS: Question[] = [
     type: "single_choice",
     options: [
       { id: "decision_point", label: "At a clear decision point", value: 10, tags: ["next_best_action"] },
-      { id: "emotion_confusion", label: "When the user sounds confused or frustrated", value: 10, tags: ["conversational_guidance", "real_time_health"] },
-      { id: "risk_threshold", label: "When a specific risk or compliance threshold is crossed", value: 10, tags: ["risk_guardrail"] },
+      { id: "emotion_confusion", label: "When the user sounds confused or frustrated", value: 10, tags: ["conversational_guidance", "real_time_health", "preventive_intervention"] },
+      { id: "risk_threshold", label: "When a specific risk or compliance threshold is crossed", value: 10, tags: ["risk_guardrail", "preventive_intervention"] },
       { id: "completion", label: "Only after the task is complete", value: 5, tags: ["post_call_coaching"] },
       { id: "continuous", label: "Continuously, without a specific trigger", value: 0 },
     ]
@@ -29,10 +29,10 @@ const QUESTIONS: Question[] = [
     subtext: "Strong suggestions prevent meaningful negative outcomes.",
     type: "single_choice",
     options: [
-      { id: "wrong_decision", label: "They may make a wrong or risky decision", value: 10, tags: ["risk_guardrail", "next_best_action"] },
+      { id: "wrong_decision", label: "They may make a wrong or risky decision", value: 10, tags: ["risk_guardrail", "next_best_action", "preventive_intervention"] },
       { id: "compliance_breach", label: "Compliance violation or missing required step", value: 10, tags: ["risk_guardrail"] },
-      { id: "longer_resolution", label: "They may take longer to resolve the issue", value: 8, tags: ["next_best_action", "contextual_insight"] },
-      { id: "worse_experience", label: "The experience is slightly worse, but manageable", value: 5, tags: ["conversational_guidance"] },
+      { id: "longer_resolution", label: "They may take longer to resolve the issue", value: 8, tags: ["next_best_action", "contextual_insight", "knowledge_bridging"] },
+      { id: "worse_experience", label: "The experience is slightly worse, but manageable", value: 5, tags: ["conversational_guidance", "opportunity_amplification"] },
       { id: "nothing", label: "Nothing meaningful changes", value: 0 },
     ]
   },
@@ -44,8 +44,8 @@ const QUESTIONS: Question[] = [
     options: [
       { id: "next_action", label: "Choosing the next best action", value: 10, tags: ["next_best_action"] },
       { id: "phrasing", label: "Figuring out how to phrase something", value: 8, tags: ["conversational_guidance"] },
-      { id: "interpretation", label: "Understanding what a situation means (interpreting data)", value: 8, tags: ["contextual_insight"] },
-      { id: "display_data", label: "Simply showing data (Information)", value: 2 },
+      { id: "interpretation", label: "Understanding what a situation means (interpreting data)", value: 8, tags: ["contextual_insight", "preventive_intervention"] },
+      { id: "display_data", label: "Simply showing data (Information)", value: 2, tags: ["knowledge_bridging"] },
     ]
   },
   {
@@ -54,8 +54,8 @@ const QUESTIONS: Question[] = [
     type: "single_choice",
     options: [
       { id: "yes_clear", label: "Yes, a specific step or button press", value: 10, tags: ["next_best_action"] },
-      { id: "yes_soft", label: "Yes, a general strategy or approach", value: 7, tags: ["contextual_insight", "conversational_guidance"] },
-      { id: "no", label: "No, it's just helpful context", value: 3 },
+      { id: "yes_soft", label: "Yes, a general strategy or approach", value: 7, tags: ["contextual_insight", "conversational_guidance", "opportunity_amplification"] },
+      { id: "no", label: "No, it's just helpful context", value: 3, tags: ["knowledge_bridging"] },
     ]
   },
   {
@@ -64,7 +64,7 @@ const QUESTIONS: Question[] = [
     subtext: "Personalization strengthens the candidacy of a suggestion.",
     type: "single_choice",
     options: [
-      { id: "highly_variable", label: "Critical for new hires, optional for experts", value: 10, tags: ["personalization"] },
+      { id: "highly_variable", label: "Critical for new hires, optional for experts", value: 10, tags: ["personalization", "knowledge_bridging"] },
       { id: "universal_value", label: "Universally valuable (e.g., safety/compliance)", value: 8 },
       { id: "interference_risk", label: "Might interfere with an expert's flow", value: 2 },
     ]
@@ -76,8 +76,8 @@ const QUESTIONS: Question[] = [
     type: "single_choice",
     options: [
       { id: "faster_resolution", label: "Clearer and faster resolution", value: 10, tags: ["next_best_action"] },
-      { id: "reduced_frustration", label: "Reduced frustration or anxiety", value: 9, tags: ["conversational_guidance"] },
-      { id: "increased_confidence", label: "Increased confidence in the process", value: 8, tags: ["contextual_insight"] },
+      { id: "reduced_frustration", label: "Reduced frustration or anxiety", value: 9, tags: ["conversational_guidance", "preventive_intervention"] },
+      { id: "increased_confidence", label: "Increased confidence in the process", value: 8, tags: ["contextual_insight", "opportunity_amplification"] },
       { id: "operational_only", label: "Operational efficiency only", value: 5 },
     ]
   },
@@ -87,8 +87,8 @@ const QUESTIONS: Question[] = [
     subtext: "E.g., history + current sentiment + account status.",
     type: "single_choice",
     options: [
-      { id: "complex_synthesis", label: "Yes, it synthesizes multiple signals", value: 9, tags: ["contextual_insight", "real_time_health"] },
-      { id: "simple_lookup", label: "No, it's a direct 1:1 mapping (If A, then B)", value: 7 },
+      { id: "complex_synthesis", label: "Yes, it synthesizes multiple signals", value: 9, tags: ["contextual_insight", "real_time_health", "preventive_intervention"] },
+      { id: "simple_lookup", label: "No, it's a direct 1:1 mapping (If A, then B)", value: 7, tags: ["knowledge_bridging"] },
       { id: "no_data", label: "No data required", value: 5 },
     ]
   },
@@ -97,28 +97,29 @@ const QUESTIONS: Question[] = [
     text: "How time-sensitive is this guidance?",
     type: "single_choice",
     options: [
-      { id: "critical_moment", label: "Crucial to have at the exact decision moment", value: 10 },
-      { id: "within_workflow", label: "Useful anytime during the specific workflow", value: 7 },
+      { id: "critical_moment", label: "Crucial to have at the exact decision moment", value: 10, tags: ["preventive_intervention"] },
+      { id: "within_workflow", label: "Useful anytime during the specific workflow", value: 7, tags: ["opportunity_amplification"] },
       { id: "anytime", label: "Can be reviewed at the end of the day", value: 4, tags: ["post_call_coaching"] },
     ]
   }
 ];
 
-// Logic to determine category and recommendation
+const NEW_CATEGORIES = new Set(["preventive_intervention", "opportunity_amplification", "knowledge_bridging"]);
+const NEW_CATEGORY_MIN_TAGS = 3;
+
 function evaluateAssessment(responses: Record<string, string>) {
   let score = 0;
   const tagCounts: Record<string, number> = {};
-  
-  // 1. Calculate Score and Count Tags
+
   Object.entries(responses).forEach(([questionId, optionId]) => {
     const question = QUESTIONS.find(q => q.id === questionId);
     if (!question) return;
-    
+
     const option = question.options.find(o => o.id === optionId);
     if (!option) return;
-    
+
     score += option.value;
-    
+
     if (option.tags) {
       option.tags.forEach(tag => {
         tagCounts[tag] = (tagCounts[tag] || 0) + 1;
@@ -126,20 +127,35 @@ function evaluateAssessment(responses: Record<string, string>) {
     }
   });
 
-  const maxPossibleScore = 77; // Sum of max values of all 8 questions
+  const maxPossibleScore = 77;
   const normalizedScore = (score / maxPossibleScore) * 100;
-  
-  let isRecommended = normalizedScore > 50; // Threshold for recommendation
-  let category = "Information / Tooling"; // Default fallback
+
+  let isRecommended = normalizedScore > 50;
+  let category = "Information / Tooling";
   let reasoning = "This use case appears to be more informational than directional.";
-  let example = "Show a static card with the relevant account details.";
+  let example: string | null = "Show a static card with the relevant account details.";
   let visualType = "insight_panel";
 
-  // 2. Determine Category based on dominant tags
   if (isRecommended) {
-    // Sort tags by frequency
     const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
-    const topTag = sortedTags.length > 0 ? sortedTags[0][0] : null;
+
+    let topTag: string | null = null;
+    for (const [tag, count] of sortedTags) {
+      if (NEW_CATEGORIES.has(tag)) {
+        if (count >= NEW_CATEGORY_MIN_TAGS) {
+          topTag = tag;
+          break;
+        }
+      } else if (tag !== "personalization") {
+        topTag = tag;
+        break;
+      }
+    }
+
+    if (!topTag && sortedTags.length > 0) {
+      const fallback = sortedTags.find(([tag]) => !NEW_CATEGORIES.has(tag) && tag !== "personalization");
+      topTag = fallback ? fallback[0] : sortedTags[0][0];
+    }
 
     switch (topTag) {
       case "next_best_action":
@@ -157,7 +173,7 @@ function evaluateAssessment(responses: Record<string, string>) {
       case "conversational_guidance":
         category = "Conversational Guidance";
         reasoning = "This fits 'Conversational Guidance' because it helps with phrasing, empathy, or managing difficult emotional moments.";
-        example = "Trigger: Frustrated sentiment detected. Suggestion: 'I know this is frustrating. Let’s work through this step-by-step together.'";
+        example = "Trigger: Frustrated sentiment detected. Suggestion: 'I know this is frustrating. Let's work through this step-by-step together.'";
         visualType = "phrasing_bubble";
         break;
       case "contextual_insight":
@@ -177,6 +193,24 @@ function evaluateAssessment(responses: Record<string, string>) {
         reasoning = "This fits 'Post-Call Coaching' because it offers reflective value after the interaction is complete.";
         example = "Trigger: Call complete. Insight: 'Great job handling the objection! Next time, try acknowledging the concern before explaining the policy.'";
         visualType = "coaching_card";
+        break;
+      case "preventive_intervention":
+        category = "Preventive Intervention";
+        reasoning = "This fits 'Preventive Intervention' because the guidance anticipates a negative outcome — such as escalation, repeat contact, or breakdown in trust — and intervenes before it occurs.";
+        example = "Trigger: Customer has called 3 times about the same issue + rising frustration. Intervention: 'Escalation risk detected. Summarize prior interactions and offer a concrete next step to prevent repeat contact.'";
+        visualType = "preventive_shield";
+        break;
+      case "opportunity_amplification":
+        category = "Opportunity Amplification";
+        reasoning = "This fits 'Opportunity Amplification' because the guidance goes beyond baseline resolution to improve the customer's experience — framed as a customer benefit, not a revenue play.";
+        example = "Trigger: Issue resolved successfully + customer has unused account features. Suggestion: 'Customer may benefit from enabling automatic alerts to avoid this issue in the future.'";
+        visualType = "opportunity_spark";
+        break;
+      case "knowledge_bridging":
+        category = "Knowledge Bridging";
+        reasoning = "This fits 'Knowledge Bridging' because it fills a gap in specialist recall or training — surfacing the right policy, process, or best practice at the moment it's needed.";
+        example = "Trigger: Specialist navigates to refund flow. Micro-guidance: 'Updated policy (Jan 2026): Refunds over $200 now require supervisor approval. See KB-4421.'";
+        visualType = "knowledge_book";
         break;
       default:
         category = "General AI Assistance";
@@ -210,9 +244,7 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
-  // GET /api/questions
   app.get(api.questions.list.path, (_req, res) => {
-    // Map to the public API shape
     const publicQuestions = QUESTIONS.map(q => ({
       id: q.id,
       text: q.text,
@@ -227,15 +259,12 @@ export async function registerRoutes(
     res.json(publicQuestions);
   });
 
-  // POST /api/assessments
   app.post(api.assessments.create.path, async (req, res) => {
     try {
       const input = api.assessments.create.input.parse(req.body);
       
-      // Calculate results
       const result = evaluateAssessment(input.responses);
       
-      // Save to DB
       const assessment = await storage.createAssessment({
         title: input.title,
         description: input.description,
@@ -246,7 +275,6 @@ export async function registerRoutes(
         reasoning: result.reasoning
       });
       
-      // Return combined DB object + transient result data (like example and visualType)
       res.status(201).json({
         ...assessment,
         example: result.example,
@@ -264,13 +292,11 @@ export async function registerRoutes(
     }
   });
 
-  // GET /api/assessments
   app.get(api.assessments.list.path, async (_req, res) => {
     const list = await storage.listAssessments();
     res.json(list);
   });
   
-  // GET /api/assessments/:id
   app.get(api.assessments.get.path, async (req, res) => {
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(404).json({ message: "Invalid ID" });
@@ -280,8 +306,6 @@ export async function registerRoutes(
       return res.status(404).json({ message: "Assessment not found" });
     }
     
-    // Re-evaluate to get the example text (since we didn't store it)
-    // In a real app, you might store the generated example too.
     const result = evaluateAssessment(assessment.answers as Record<string, string>);
     
     res.json({
