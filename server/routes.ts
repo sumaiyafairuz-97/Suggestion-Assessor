@@ -17,6 +17,7 @@ const QUESTIONS: Question[] = [
     type: "single_choice",
     options: [
       { id: "decision_point", label: "At a clear decision point", value: 10, tags: ["next_best_action"] },
+      { id: "utterance_context", label: "When customer utterance connects to relevant context", value: 10, tags: ["contextual_insight"] },
       { id: "emotion_confusion", label: "When the user sounds confused or frustrated", value: 10, tags: ["conversational_guidance", "real_time_health", "preventive_intervention"] },
       { id: "risk_threshold", label: "When a specific risk or compliance threshold is crossed", value: 10, tags: ["risk_guardrail", "preventive_intervention"] },
       { id: "completion", label: "Only after the task is complete", value: 5, tags: ["post_call_coaching"] },
