@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { LayoutGrid, PlusCircle, History } from "lucide-react";
-import eveeLogo from "@assets/evee-logo.png";
+import eveeLogo from "@assets/evee-logo-option4.png";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
