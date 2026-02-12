@@ -1,6 +1,6 @@
-import { useRoute, useLocation } from "wouter";
+import { useRoute, useLocation, Link } from "wouter";
 import { motion } from "framer-motion";
-import { Loader2, CheckCircle, XCircle, RefreshCcw, Share2, Sparkles, AlertTriangle, MessageSquareText, BrainCircuit, Activity, BookOpen, Send, Info } from "lucide-react";
+import { Loader2, CheckCircle, XCircle, RefreshCcw, Share2, Sparkles, AlertTriangle, MessageSquareText, BrainCircuit, Activity, BookOpen, Send, Info, Compass } from "lucide-react";
 import Layout from "@/components/Layout";
 import { useAssessment } from "@/hooks/use-assessments";
 import { cn } from "@/lib/utils";
@@ -288,6 +288,15 @@ export default function Result() {
                 <Share2 className="w-4 h-4" />
                 Share Result
               </button>
+
+              <Link
+                href="/explore"
+                className="w-full py-3 rounded-xl font-medium text-muted-foreground hover:text-foreground transition-all flex items-center justify-center gap-2 text-sm"
+                data-testid="link-explore-types"
+              >
+                <Compass className="w-4 h-4" />
+                Explore all AI suggestion types
+              </Link>
             </div>
           </div>
         </motion.div>

@@ -8,6 +8,7 @@ import Welcome from "@/pages/Welcome";
 import Quiz from "@/pages/Quiz";
 import Result from "@/pages/Result";
 import History from "@/pages/History";
+import Explore from "@/pages/Explore";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/quiz" component={Quiz} />
       <Route path="/result/:id" component={Result} />
       <Route path="/history" component={History} />
+      <Route path="/explore" component={Explore} />
       <Route component={NotFound} />
     </Switch>
   );
