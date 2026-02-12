@@ -12,7 +12,6 @@ export default function Quiz() {
   const title = decodeURIComponent(searchParams.get("title") || "");
   const description = decodeURIComponent(searchParams.get("desc") || "");
 
-  // Redirect if no title provided (basic protection)
   useEffect(() => {
     if (!title) setLocation("/");
   }, [title, setLocation]);
@@ -31,7 +30,6 @@ export default function Quiz() {
     if (!currentQuestion) return;
     setAnswers(prev => ({ ...prev, [currentQuestion.id]: optionId }));
     
-    // Auto-advance after small delay for smoother feel
     setTimeout(() => {
         if (currentStep < totalSteps - 1) {
             setCurrentStep(prev => prev + 1);
@@ -79,23 +77,31 @@ export default function Quiz() {
   return (
     <Layout>
       <div className="max-w-4xl mx-auto flex flex-col min-h-[70vh]">
-        {/* Progress Header */}
         <div className="mb-12 space-y-4">
           <div className="flex items-center justify-between text-sm font-medium text-muted-foreground">
             <span>Question {currentStep + 1} of {totalSteps}</span>
-            <span>{Math.round(progress)}% Complete</span>
+            <span className="text-primary">{Math.round(progress)}%</span>
           </div>
-          <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
             <motion.div 
-              className="h-full bg-primary"
+              className="h-full shimmer-bar rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.5, ease: "easeInOut" }}
             />
           </div>
+          <div className="flex gap-1">
+            {Array.from({ length: totalSteps }).map((_, i) => (
+              <div
+                key={i}
+                className={`h-0.5 flex-1 rounded-full transition-all duration-300 ${
+                  i <= currentStep ? "bg-primary/60" : "bg-border/30"
+                }`}
+              />
+            ))}
+          </div>
         </div>
 
-        {/* Question Card Area */}
         <div className="flex-1 flex flex-col justify-center">
             <AnimatePresence mode="wait">
                 {currentQuestion && (
@@ -109,12 +115,12 @@ export default function Quiz() {
             </AnimatePresence>
         </div>
 
-        {/* Navigation Actions */}
-        <div className="mt-12 flex items-center justify-between pt-8 border-t">
+        <div className="mt-12 flex items-center justify-between pt-8 border-t border-border/30">
           <button
             onClick={handleBack}
             disabled={currentStep === 0}
-            className="flex items-center px-6 py-3 rounded-xl font-medium text-muted-foreground hover:text-foreground hover:bg-secondary disabled:opacity-30 disabled:hover:bg-transparent transition-all"
+            data-testid="button-back"
+            className="flex items-center px-6 py-3 rounded-xl font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 disabled:opacity-30 disabled:hover:bg-transparent transition-all"
           >
             <ChevronLeft className="w-5 h-5 mr-2" />
             Back
@@ -124,7 +130,8 @@ export default function Quiz() {
             <button
               onClick={handleSubmit}
               disabled={!canProceed || isSubmitting}
-              className="flex items-center px-8 py-3 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary/25 transition-all"
+              data-testid="button-submit"
+              className="flex items-center px-8 py-3 rounded-xl font-semibold bg-gradient-to-r from-primary to-cyan-500 text-primary-foreground hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary/20 transition-all"
             >
               {isSubmitting ? (
                 <>
@@ -142,6 +149,7 @@ export default function Quiz() {
             <button
               onClick={handleNext}
               disabled={!canProceed}
+              data-testid="button-next"
               className="flex items-center px-6 py-3 rounded-xl font-medium text-foreground bg-secondary hover:bg-secondary/80 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               Next

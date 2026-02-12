@@ -36,7 +36,7 @@ function VisualPreview({ visualType, category }: { visualType: string; category:
         <img
           src={image}
           alt={`${category} UI example`}
-          className="w-full max-w-lg rounded-xl border border-border/50 shadow-md"
+          className="w-full max-w-lg rounded-xl border border-border/30 shadow-lg shadow-black/20"
           data-testid={`img-preview-${visualType}`}
         />
         <p className="text-xs text-muted-foreground text-center">
@@ -115,13 +115,57 @@ function ResultDetails({ category, isRecommended }: { category: string; isRecomm
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div className="bg-muted/30 rounded-xl p-5 border border-border/30">
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">When it should appear</p>
+      <div className="bg-secondary/30 rounded-xl p-5 border border-border/30">
+        <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-2">When it should appear</p>
         <p className="text-sm text-foreground leading-relaxed">{detail.when}</p>
       </div>
-      <div className="bg-muted/30 rounded-xl p-5 border border-border/30">
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">What value it delivers</p>
+      <div className="bg-secondary/30 rounded-xl p-5 border border-border/30">
+        <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-2">What value it delivers</p>
         <p className="text-sm text-foreground leading-relaxed">{detail.value}</p>
+      </div>
+    </div>
+  );
+}
+
+function ScoreRing({ score, isRecommended }: { score: number; isRecommended: boolean }) {
+  const radius = 60;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - (score / 100) * circumference;
+  const color = isRecommended ? "stroke-emerald-400" : "stroke-amber-400";
+  const glowColor = isRecommended ? "drop-shadow(0 0 8px rgb(52 211 153 / 0.5))" : "drop-shadow(0 0 8px rgb(251 191 36 / 0.5))";
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <div className="relative">
+        <svg width="160" height="160" viewBox="0 0 160 160" style={{ filter: glowColor }}>
+          <circle cx="80" cy="80" r={radius} fill="none" stroke="hsl(230 18% 16%)" strokeWidth="8" />
+          <motion.circle
+            cx="80"
+            cy="80"
+            r={radius}
+            fill="none"
+            className={color}
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeDasharray={circumference}
+            initial={{ strokeDashoffset: circumference }}
+            animate={{ strokeDashoffset }}
+            transition={{ delay: 0.5, duration: 1.5, ease: "easeOut" }}
+            transform="rotate(-90 80 80)"
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <motion.span
+            className="text-4xl font-display font-bold text-foreground"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
+            data-testid="text-score"
+          >
+            {score}
+          </motion.span>
+          <span className="text-xs text-muted-foreground">/ 100</span>
+        </div>
       </div>
     </div>
   );
@@ -138,7 +182,10 @@ export default function Result() {
     return (
       <Layout>
         <div className="flex h-[60vh] items-center justify-center flex-col gap-4">
-          <Loader2 className="w-10 h-10 animate-spin text-primary" />
+          <div className="relative">
+            <Loader2 className="w-10 h-10 animate-spin text-primary" />
+            <div className="absolute inset-0 w-10 h-10 bg-primary/20 blur-xl rounded-full" />
+          </div>
           <p className="text-muted-foreground animate-pulse">Generating recommendation...</p>
         </div>
       </Layout>
@@ -168,19 +215,19 @@ export default function Result() {
   const theme = isRecommended
     ? {
         icon: CheckCircle,
-        color: "text-emerald-600",
-        bg: "bg-emerald-50 dark:bg-emerald-950/30",
-        border: "border-emerald-200 dark:border-emerald-800/50",
-        gradient: "from-emerald-500/20 to-teal-500/20",
+        color: "text-emerald-400",
+        bg: "bg-emerald-500/5",
+        border: "border-emerald-500/20",
+        gradient: "from-emerald-500/10 to-cyan-500/10",
         title: "Recommended Candidate",
         sub: `This use case is a strong fit for ${category}`
       }
     : {
         icon: XCircle,
-        color: "text-amber-600",
-        bg: "bg-amber-50 dark:bg-amber-950/30",
-        border: "border-amber-200 dark:border-amber-800/50",
-        gradient: "from-amber-500/20 to-orange-500/20",
+        color: "text-amber-400",
+        bg: "bg-amber-500/5",
+        border: "border-amber-500/20",
+        gradient: "from-amber-500/10 to-orange-500/10",
         title: "Not a Strong Fit",
         sub: "Consider alternative approaches"
       };
@@ -202,10 +249,10 @@ export default function Result() {
         >
           <div className="md:col-span-3 space-y-6">
             <div className={cn(
-              "rounded-2xl p-8 border shadow-sm relative",
+              "rounded-2xl p-8 border relative overflow-hidden",
               theme.bg, theme.border
             )}>
-              <div className={cn("absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl bg-gradient-to-br opacity-50 pointer-events-none", theme.gradient)} />
+              <div className={cn("absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl bg-gradient-to-br opacity-30 pointer-events-none", theme.gradient)} />
 
               <div className="relative z-10 flex flex-col h-full justify-between gap-8">
                 <div>
@@ -220,14 +267,14 @@ export default function Result() {
                     {isRecommended ? category : "Consider Alternatives"}
                   </h2>
 
-                  <p className="text-base text-foreground/80 leading-relaxed">
+                  <p className="text-base text-muted-foreground leading-relaxed">
                     {theme.sub}
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <h3 className="font-semibold text-foreground uppercase tracking-wider text-xs">Why this result</h3>
-                  <div className="p-4 bg-background/60 backdrop-blur rounded-xl border border-border/30 text-sm text-foreground leading-relaxed" data-testid="text-reasoning">
+                  <div className="p-4 bg-secondary/30 backdrop-blur rounded-xl border border-border/30 text-sm text-foreground leading-relaxed" data-testid="text-reasoning">
                     {reasoning || "Based on your responses, this use case matches our criteria for this category."}
                   </div>
                 </div>
@@ -241,7 +288,7 @@ export default function Result() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="bg-card rounded-2xl p-8 border shadow-sm"
+                className="bg-card/80 backdrop-blur rounded-2xl p-8 border border-border/50"
               >
                 <h3 className="text-lg font-bold mb-6 flex items-center gap-2" data-testid="text-visual-heading">
                   <Sparkles className="w-5 h-5 text-primary" />
@@ -253,28 +300,17 @@ export default function Result() {
           </div>
 
           <div className="md:col-span-2 space-y-6">
-            <div className="bg-card rounded-2xl p-6 border shadow-sm">
-              <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4">Fit Score</h3>
-              <div className="flex items-end gap-2 mb-3">
-                <span className="text-5xl font-display font-bold text-foreground" data-testid="text-score">{score}</span>
-                <span className="text-lg text-muted-foreground font-medium mb-1">/ 100</span>
-              </div>
-              <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${score}%` }}
-                  transition={{ delay: 0.5, duration: 1 }}
-                  className={cn("h-full rounded-full", isRecommended ? "bg-emerald-500" : "bg-amber-500")}
-                />
-              </div>
+            <div className="bg-card/80 backdrop-blur rounded-2xl p-6 border border-border/50 glow-border">
+              <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-6 text-center">Fit Score</h3>
+              <ScoreRing score={score} isRecommended={isRecommended} />
             </div>
 
-            <div className="bg-card rounded-2xl p-6 border shadow-sm space-y-4">
+            <div className="bg-card/80 backdrop-blur rounded-2xl p-6 border border-border/50 space-y-4">
               <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Next Steps</h3>
 
               <button
                 onClick={() => setLocation("/")}
-                className="w-full py-3 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/25"
+                className="w-full py-3 rounded-xl font-semibold bg-gradient-to-r from-primary to-cyan-500 text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
                 data-testid="button-new-evaluation"
               >
                 <RefreshCcw className="w-4 h-4" />

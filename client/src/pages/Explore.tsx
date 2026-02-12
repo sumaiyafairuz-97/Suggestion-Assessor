@@ -10,9 +10,9 @@ const CATEGORIES = [
   {
     name: "Next Best Action",
     icon: Zap,
-    color: "text-blue-600 dark:text-blue-400",
-    bg: "bg-blue-50 dark:bg-blue-950/30",
-    border: "border-blue-200/60 dark:border-blue-800/40",
+    color: "text-blue-400",
+    bg: "bg-blue-500/10",
+    border: "border-blue-500/20",
     oneLiner: "Recommends the single most relevant next step at a decision point.",
     need: "Reduce decision fatigue when multiple paths exist",
     trigger: "A clear decision point where the specialist must choose what to do next",
@@ -23,9 +23,9 @@ const CATEGORIES = [
   {
     name: "Conversational Guidance",
     icon: MessageSquareText,
-    color: "text-violet-600 dark:text-violet-400",
-    bg: "bg-violet-50 dark:bg-violet-950/30",
-    border: "border-violet-200/60 dark:border-violet-800/40",
+    color: "text-violet-400",
+    bg: "bg-violet-500/10",
+    border: "border-violet-500/20",
     oneLiner: "Suggests phrasing, tone, or empathy cues during sensitive moments.",
     need: "Navigate emotionally charged or confusing conversations",
     trigger: "Frustration, confusion, or sensitive language detected in the conversation",
@@ -36,9 +36,9 @@ const CATEGORIES = [
   {
     name: "Intelligent Contextual Insight",
     icon: BrainCircuit,
-    color: "text-teal-600 dark:text-teal-400",
-    bg: "bg-teal-50 dark:bg-teal-950/30",
-    border: "border-teal-200/60 dark:border-teal-800/40",
+    color: "text-teal-400",
+    bg: "bg-teal-500/10",
+    border: "border-teal-500/20",
     oneLiner: "Synthesizes multiple data points into a meaningful interpretation.",
     need: "Understand what a situation means, not just what it is",
     trigger: "Multiple data points combine into a pattern that requires interpretation",
@@ -49,9 +49,9 @@ const CATEGORIES = [
   {
     name: "Risk & Compliance Guardrail",
     icon: ShieldAlert,
-    color: "text-red-600 dark:text-red-400",
-    bg: "bg-red-50 dark:bg-red-950/30",
-    border: "border-red-200/60 dark:border-red-800/40",
+    color: "text-red-400",
+    bg: "bg-red-500/10",
+    border: "border-red-500/20",
     oneLiner: "Alerts when required steps are missing or a risk threshold is crossed.",
     need: "Prevent compliance violations and costly errors",
     trigger: "A required step is about to be skipped or a compliance threshold is crossed",
@@ -62,9 +62,9 @@ const CATEGORIES = [
   {
     name: "Real-Time Call Health Indicator",
     icon: Activity,
-    color: "text-orange-600 dark:text-orange-400",
-    bg: "bg-orange-50 dark:bg-orange-950/30",
-    border: "border-orange-200/60 dark:border-orange-800/40",
+    color: "text-orange-400",
+    bg: "bg-orange-500/10",
+    border: "border-orange-500/20",
     oneLiner: "Monitors interaction quality and flags negative trends as they develop.",
     need: "Course-correct before an interaction deteriorates",
     trigger: "Sentiment or quality trends negatively during a live conversation",
@@ -75,9 +75,9 @@ const CATEGORIES = [
   {
     name: "Post-Call Coaching Insight",
     icon: GraduationCap,
-    color: "text-indigo-600 dark:text-indigo-400",
-    bg: "bg-indigo-50 dark:bg-indigo-950/30",
-    border: "border-indigo-200/60 dark:border-indigo-800/40",
+    color: "text-indigo-400",
+    bg: "bg-indigo-500/10",
+    border: "border-indigo-500/20",
     oneLiner: "Offers reflective, actionable feedback after an interaction is complete.",
     need: "Support continuous improvement through personalized coaching",
     trigger: "After the interaction is complete, during reflection or review",
@@ -88,9 +88,9 @@ const CATEGORIES = [
   {
     name: "Preventive Intervention",
     icon: Shield,
-    color: "text-amber-600 dark:text-amber-400",
-    bg: "bg-amber-50 dark:bg-amber-950/30",
-    border: "border-amber-200/60 dark:border-amber-800/40",
+    color: "text-amber-400",
+    bg: "bg-amber-500/10",
+    border: "border-amber-500/20",
     oneLiner: "Anticipates and helps prevent negative outcomes before they occur.",
     need: "Stop escalations, repeat contacts, or trust breakdowns before they happen",
     trigger: "Early signals suggest a negative outcome is likely — rising frustration, repeated contact, or pattern mismatch",
@@ -101,9 +101,9 @@ const CATEGORIES = [
   {
     name: "Opportunity Amplification",
     icon: Sparkles,
-    color: "text-emerald-600 dark:text-emerald-400",
-    bg: "bg-emerald-50 dark:bg-emerald-950/30",
-    border: "border-emerald-200/60 dark:border-emerald-800/40",
+    color: "text-emerald-400",
+    bg: "bg-emerald-500/10",
+    border: "border-emerald-500/20",
     oneLiner: "Improves the customer's experience beyond baseline resolution.",
     need: "Elevate outcomes when there's a clear opportunity to help further",
     trigger: "Core issue resolved and an opportunity to meaningfully improve the experience is detected",
@@ -114,9 +114,9 @@ const CATEGORIES = [
   {
     name: "Knowledge Bridging",
     icon: BookOpen,
-    color: "text-cyan-600 dark:text-cyan-400",
-    bg: "bg-cyan-50 dark:bg-cyan-950/30",
-    border: "border-cyan-200/60 dark:border-cyan-800/40",
+    color: "text-cyan-400",
+    bg: "bg-cyan-500/10",
+    border: "border-cyan-500/20",
     oneLiner: "Surfaces the right policy or process at the moment it's needed.",
     need: "Fill gaps in recall or training for complex or evolving procedures",
     trigger: "Specialist encounters a complex, updated, or infrequently used policy during a live interaction",
@@ -130,29 +130,29 @@ const SPECTRUM_LEVELS = [
   {
     label: "Information",
     description: "Showing data as-is",
-    color: "bg-slate-200 dark:bg-slate-700",
-    textColor: "text-slate-700 dark:text-slate-300",
+    color: "bg-slate-500",
+    textColor: "text-slate-300",
     example: "Account balance: $142.50",
   },
   {
     label: "Interpretation",
     description: "Explaining what data means",
-    color: "bg-blue-200 dark:bg-blue-800",
-    textColor: "text-blue-700 dark:text-blue-300",
+    color: "bg-blue-500",
+    textColor: "text-blue-400",
     example: "This customer's usage dropped 40% — likely considering alternatives",
   },
   {
     label: "Guidance",
     description: "Recommending what to do",
-    color: "bg-violet-200 dark:bg-violet-800",
-    textColor: "text-violet-700 dark:text-violet-300",
+    color: "bg-violet-500",
+    textColor: "text-violet-400",
     example: "Offer the loyalty discount — it resolves 68% of similar cases",
   },
   {
     label: "Prevention",
     description: "Stopping harm before it happens",
-    color: "bg-amber-200 dark:bg-amber-800",
-    textColor: "text-amber-700 dark:text-amber-300",
+    color: "bg-amber-500",
+    textColor: "text-amber-400",
     example: "Escalation risk detected — summarize and offer a concrete next step",
   },
 ];
@@ -194,7 +194,7 @@ export default function Explore() {
     <Layout>
       <div className="max-w-5xl mx-auto pb-16">
         <div className="mb-4">
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-back-home">
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="link-back-home">
             <ArrowLeft className="w-4 h-4" />
             Back to home
           </Link>
@@ -207,10 +207,11 @@ export default function Explore() {
           className="mb-14"
         >
           <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight mb-4" data-testid="text-explore-title">
-            AI Suggestion Types
+            AI Suggestion{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Types</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed">
-            AI suggestions aren't one-size-fits-all. They vary by the user's need, the timing of the intervention, and the outcome they drive. This guide covers all nine suggestion types in the EVEE framework — six core categories and three extended categories that surface only when strongly supported.
+            AI suggestions aren't one-size-fits-all. They vary by the user's need, the timing of the intervention, and the outcome they drive. This guide covers all nine suggestion types in the EVEE framework.
           </p>
         </motion.div>
 
@@ -232,7 +233,7 @@ export default function Explore() {
         <section className="mb-16">
           <div className="flex items-center gap-3 mb-2">
             <h2 className="text-xl font-display font-bold text-foreground" data-testid="text-extended-heading">Extended Categories</h2>
-            <Badge variant="outline" className="no-default-active-elevate">Gated</Badge>
+            <Badge variant="outline" className="no-default-active-elevate border-accent/30 text-accent">Gated</Badge>
           </div>
           <p className="text-sm text-muted-foreground mb-8">These appear only when user answers strongly support them. If not, the system falls back to the core six.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -246,16 +247,16 @@ export default function Explore() {
 
         <section className="mb-16">
           <h2 className="text-xl font-display font-bold text-foreground mb-2" data-testid="text-spectrum-heading">The Suggestion Spectrum</h2>
-          <p className="text-sm text-muted-foreground mb-8">AI suggestions fall along a spectrum from passive to proactive. Understanding where a use case sits helps choose the right pattern.</p>
+          <p className="text-sm text-muted-foreground mb-8">AI suggestions fall along a spectrum from passive to proactive.</p>
 
-          <Card className="p-6 md:p-8">
+          <Card className="p-6 md:p-8 bg-card/60 backdrop-blur border-border/30">
             <div className="flex flex-col gap-0">
               {SPECTRUM_LEVELS.map((level, i) => (
                 <div key={level.label} className="flex items-stretch gap-4 md:gap-6">
                   <div className="flex flex-col items-center">
-                    <div className={cn("w-4 h-4 rounded-full shrink-0 border-2 border-background ring-2", level.color.replace("bg-", "ring-"))} />
+                    <div className={cn("w-4 h-4 rounded-full shrink-0 shadow-lg", level.color)} style={{ boxShadow: `0 0 12px hsl(var(--ring) / 0.3)` }} />
                     {i < SPECTRUM_LEVELS.length - 1 && (
-                      <div className="w-0.5 flex-1 bg-border" />
+                      <div className="w-0.5 flex-1 bg-border/30" />
                     )}
                   </div>
                   <div className={cn("pb-8", i === SPECTRUM_LEVELS.length - 1 && "pb-0")}>
@@ -263,18 +264,18 @@ export default function Explore() {
                       <span className={cn("text-sm font-bold uppercase tracking-wider", level.textColor)} data-testid={`text-spectrum-${level.label.toLowerCase()}`}>
                         {level.label}
                       </span>
-                      <span className="text-xs text-muted-foreground">{level.description}</span>
+                      <span className="text-xs text-muted-foreground/60">{level.description}</span>
                     </div>
-                    <p className="text-sm text-foreground/70 italic">"{level.example}"</p>
+                    <p className="text-sm text-muted-foreground italic">"{level.example}"</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 pt-6 border-t border-border/50">
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <div className="mt-6 pt-6 border-t border-border/20">
+              <div className="flex items-center justify-between text-xs text-muted-foreground/60">
                 <span>Passive</span>
-                <div className="flex-1 mx-4 h-1.5 rounded-full bg-gradient-to-r from-slate-200 via-blue-300 via-violet-300 to-amber-300 dark:from-slate-700 dark:via-blue-700 dark:via-violet-700 dark:to-amber-700" />
+                <div className="flex-1 mx-4 h-1.5 rounded-full shimmer-bar" />
                 <span>Proactive</span>
               </div>
             </div>
@@ -288,10 +289,10 @@ export default function Explore() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {GUARDRAILS.map((guardrail, i) => (
               <motion.div key={guardrail.title} custom={i} initial="hidden" animate="visible" variants={fadeUp}>
-                <Card className="p-6 h-full">
+                <Card className="p-6 h-full bg-card/60 backdrop-blur border-border/30">
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center shrink-0">
-                      <guardrail.icon className="w-5 h-5 text-muted-foreground" />
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                      <guardrail.icon className="w-5 h-5 text-primary" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1.5" data-testid={`text-guardrail-${i}`}>{guardrail.title}</h3>
@@ -311,9 +312,9 @@ export default function Explore() {
 function CategoryCard({ category }: { category: typeof CATEGORIES[number] }) {
   const Icon = category.icon;
   return (
-    <Card className="p-6 h-full" data-testid={`card-category-${category.name.toLowerCase().replace(/\s+/g, "-")}`}>
+    <Card className="p-6 h-full bg-card/60 backdrop-blur border-border/30 hover:border-primary/20 transition-colors" data-testid={`card-category-${category.name.toLowerCase().replace(/\s+/g, "-")}`}>
       <div className="flex items-start gap-4 mb-5">
-        <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center shrink-0", category.bg)}>
+        <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border", category.bg, category.border)}>
           <Icon className={cn("w-5 h-5", category.color)} />
         </div>
         <div className="min-w-0">
@@ -337,8 +338,8 @@ function CategoryCard({ category }: { category: typeof CATEGORIES[number] }) {
         </div>
       </div>
 
-      <div className="mt-4 pt-4 border-t border-border/50">
-        <p className="text-xs text-muted-foreground italic leading-relaxed">"{category.example}"</p>
+      <div className="mt-4 pt-4 border-t border-border/20">
+        <p className="text-xs text-muted-foreground/70 italic leading-relaxed">"{category.example}"</p>
       </div>
     </Card>
   );
