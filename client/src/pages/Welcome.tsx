@@ -81,19 +81,6 @@ export default function Welcome() {
               {error && <p className="text-sm text-destructive ml-1">{error}</p>}
             </div>
             
-            <div className="space-y-2 text-left">
-              <label htmlFor="desc" className="text-sm font-medium text-muted-foreground ml-1">
-                Short Description (Optional)
-              </label>
-              <textarea
-                id="desc"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Briefly describe the context..."
-                className="w-full px-4 py-3 rounded-xl bg-background border-2 border-border focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all resize-none h-24"
-              />
-            </div>
-
             <button
               onClick={handleStart}
               className="w-full py-4 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-all flex items-center justify-center group shadow-lg shadow-primary/25"
