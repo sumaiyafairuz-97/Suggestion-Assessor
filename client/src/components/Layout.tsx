@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <div className="absolute inset-0 rounded-lg bg-primary/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
               <span className="hidden font-display text-lg font-bold sm:inline-block tracking-tight text-foreground">
-                EVEE <span className="text-primary font-medium">Fit Finder</span>
+                EVEE <span className="text-primary font-medium">Suggestions Fit Finder</span>
               </span>
             </div>
           </Link>
