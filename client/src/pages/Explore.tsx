@@ -16,15 +16,6 @@ import preventiveImage from "@assets/Preventive_Intervention_Card.png";
 import opportunityImage from "@assets/Opportunity_Amplification_Card.png";
 import knowledgeImage from "@assets/Knowledge_Bridging_Card.png";
 
-import scenarioNba from "@assets/scenario_next_best_action.png";
-import scenarioConversational from "@assets/scenario_conversational_guidance.png";
-import scenarioInsight from "@assets/scenario_contextual_insight.png";
-import scenarioRisk from "@assets/scenario_risk_guardrail.png";
-import scenarioHealth from "@assets/scenario_call_health.png";
-import scenarioCoaching from "@assets/scenario_coaching.png";
-import scenarioPreventive from "@assets/scenario_preventive.png";
-import scenarioOpportunity from "@assets/scenario_opportunity.png";
-import scenarioKnowledge from "@assets/scenario_knowledge.png";
 
 const CATEGORIES = [
   {
@@ -34,7 +25,6 @@ const CATEGORIES = [
     bg: "bg-blue-500/10",
     border: "border-blue-500/20",
     image: nbaImage,
-    scenarioImage: scenarioNba,
     oneLiner: "Recommends the single most relevant next step at a decision point.",
     need: "Reduce decision fatigue when multiple paths exist",
     trigger: "A clear decision point where the specialist must choose what to do next",
@@ -48,7 +38,6 @@ const CATEGORIES = [
     bg: "bg-violet-500/10",
     border: "border-violet-500/20",
     image: conversationalImage,
-    scenarioImage: scenarioConversational,
     oneLiner: "Suggests phrasing, tone, or empathy cues during sensitive moments.",
     need: "Navigate emotionally charged or confusing conversations",
     trigger: "Frustration, confusion, or sensitive language detected in the conversation",
@@ -62,7 +51,6 @@ const CATEGORIES = [
     bg: "bg-teal-500/10",
     border: "border-teal-500/20",
     image: insightImage,
-    scenarioImage: scenarioInsight,
     oneLiner: "Synthesizes multiple data points into a meaningful interpretation.",
     need: "Understand what a situation means, not just what it is",
     trigger: "Multiple data points combine into a pattern that requires interpretation",
@@ -76,7 +64,6 @@ const CATEGORIES = [
     bg: "bg-red-500/10",
     border: "border-red-500/20",
     image: riskImage,
-    scenarioImage: scenarioRisk,
     oneLiner: "Alerts when required steps are missing or a risk threshold is crossed.",
     need: "Prevent compliance violations and costly errors",
     trigger: "A required step is about to be skipped or a compliance threshold is crossed",
@@ -90,7 +77,6 @@ const CATEGORIES = [
     bg: "bg-orange-500/10",
     border: "border-orange-500/20",
     image: healthImage,
-    scenarioImage: scenarioHealth,
     oneLiner: "Monitors interaction quality and flags negative trends as they develop.",
     need: "Course-correct before an interaction deteriorates",
     trigger: "Sentiment or quality trends negatively during a live conversation",
@@ -104,7 +90,6 @@ const CATEGORIES = [
     bg: "bg-indigo-500/10",
     border: "border-indigo-500/20",
     image: coachingImage,
-    scenarioImage: scenarioCoaching,
     oneLiner: "Offers reflective, actionable feedback after an interaction is complete.",
     need: "Support continuous improvement through personalized coaching",
     trigger: "After the interaction is complete, during reflection or review",
@@ -118,7 +103,6 @@ const CATEGORIES = [
     bg: "bg-amber-500/10",
     border: "border-amber-500/20",
     image: preventiveImage,
-    scenarioImage: scenarioPreventive,
     oneLiner: "Anticipates and helps prevent negative outcomes before they occur.",
     need: "Stop escalations, repeat contacts, or trust breakdowns before they happen",
     trigger: "Early signals suggest a negative outcome is likely — rising frustration, repeated contact, or pattern mismatch",
@@ -132,7 +116,6 @@ const CATEGORIES = [
     bg: "bg-emerald-500/10",
     border: "border-emerald-500/20",
     image: opportunityImage,
-    scenarioImage: scenarioOpportunity,
     oneLiner: "Improves the customer's experience beyond baseline resolution.",
     need: "Elevate outcomes when there's a clear opportunity to help further",
     trigger: "Core issue resolved and an opportunity to meaningfully improve the experience is detected",
@@ -146,7 +129,6 @@ const CATEGORIES = [
     bg: "bg-cyan-500/10",
     border: "border-cyan-500/20",
     image: knowledgeImage,
-    scenarioImage: scenarioKnowledge,
     oneLiner: "Surfaces the right policy or process at the moment it's needed.",
     need: "Fill gaps in recall or training for complex or evolving procedures",
     trigger: "Specialist encounters a complex, updated, or infrequently used policy during a live interaction",
@@ -384,17 +366,6 @@ function CategoryCard({ category }: { category: typeof CATEGORIES[number] }) {
         </div>
       )}
 
-      {category.scenarioImage && (
-        <div className="mt-4 pt-4 border-t border-border/20">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Scenario Example</p>
-          <img
-            src={category.scenarioImage}
-            alt={`${category.name} scenario example`}
-            className="w-full rounded-lg border border-border/30 shadow-lg shadow-black/20"
-            data-testid={`img-scenario-${category.name.toLowerCase().replace(/\s+/g, "-")}`}
-          />
-        </div>
-      )}
     </Card>
   );
 }
