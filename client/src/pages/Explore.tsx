@@ -16,6 +16,16 @@ import preventiveImage from "@assets/Preventive_Intervention_Card.png";
 import opportunityImage from "@assets/Opportunity_Amplification_Card.png";
 import knowledgeImage from "@assets/Knowledge_Bridging_Card.png";
 
+import scenarioNba from "@assets/scenario_next_best_action.png";
+import scenarioConversational from "@assets/scenario_conversational_guidance.png";
+import scenarioInsight from "@assets/scenario_contextual_insight.png";
+import scenarioRisk from "@assets/scenario_risk_guardrail.png";
+import scenarioHealth from "@assets/scenario_call_health.png";
+import scenarioCoaching from "@assets/scenario_coaching.png";
+import scenarioPreventive from "@assets/scenario_preventive.png";
+import scenarioOpportunity from "@assets/scenario_opportunity.png";
+import scenarioKnowledge from "@assets/scenario_knowledge.png";
+
 const CATEGORIES = [
   {
     name: "Next Best Action",
@@ -24,11 +34,11 @@ const CATEGORIES = [
     bg: "bg-blue-500/10",
     border: "border-blue-500/20",
     image: nbaImage,
+    scenarioImage: scenarioNba,
     oneLiner: "Recommends the single most relevant next step at a decision point.",
     need: "Reduce decision fatigue when multiple paths exist",
     trigger: "A clear decision point where the specialist must choose what to do next",
     value: "Faster resolution and fewer missteps by surfacing the highest-value action",
-    example: "Customer mentions 'login issue' during a billing call. Suggestion: 'Offer guided password reset via mobile app — resolves 73% of similar cases.'",
     tier: "core",
   },
   {
@@ -38,11 +48,11 @@ const CATEGORIES = [
     bg: "bg-violet-500/10",
     border: "border-violet-500/20",
     image: conversationalImage,
+    scenarioImage: scenarioConversational,
     oneLiner: "Suggests phrasing, tone, or empathy cues during sensitive moments.",
     need: "Navigate emotionally charged or confusing conversations",
     trigger: "Frustration, confusion, or sensitive language detected in the conversation",
     value: "Helps specialists respond with clarity and empathy, improving customer reassurance",
-    example: "Frustrated sentiment detected after a fee dispute. Suggestion: 'I understand this is frustrating. Let me walk you through exactly what happened and how we can fix it.'",
     tier: "core",
   },
   {
@@ -52,11 +62,11 @@ const CATEGORIES = [
     bg: "bg-teal-500/10",
     border: "border-teal-500/20",
     image: insightImage,
+    scenarioImage: scenarioInsight,
     oneLiner: "Synthesizes multiple data points into a meaningful interpretation.",
     need: "Understand what a situation means, not just what it is",
     trigger: "Multiple data points combine into a pattern that requires interpretation",
     value: "Turns raw data into understanding so specialists approach with the right strategy",
-    example: "Recurring fee questions + low digital usage. Insight: 'Customer likely needs a visual breakdown of charges, not just a policy explanation.'",
     tier: "core",
   },
   {
@@ -66,11 +76,11 @@ const CATEGORIES = [
     bg: "bg-red-500/10",
     border: "border-red-500/20",
     image: riskImage,
+    scenarioImage: scenarioRisk,
     oneLiner: "Alerts when required steps are missing or a risk threshold is crossed.",
     need: "Prevent compliance violations and costly errors",
     trigger: "A required step is about to be skipped or a compliance threshold is crossed",
     value: "Protects both the customer and the organization from regulatory or operational risk",
-    example: "Specialist prepares to close call without identity verification. Alert: 'Pause — Verification step missing. Confirm DOB before proceeding.'",
     tier: "core",
   },
   {
@@ -80,11 +90,11 @@ const CATEGORIES = [
     bg: "bg-orange-500/10",
     border: "border-orange-500/20",
     image: healthImage,
+    scenarioImage: scenarioHealth,
     oneLiner: "Monitors interaction quality and flags negative trends as they develop.",
     need: "Course-correct before an interaction deteriorates",
     trigger: "Sentiment or quality trends negatively during a live conversation",
     value: "Gives specialists a window to recover before the customer disengages",
-    example: "Prolonged silence and negative sentiment trend. Indicator: 'Engagement is dropping — consider checking in with the customer.'",
     tier: "core",
   },
   {
@@ -94,11 +104,11 @@ const CATEGORIES = [
     bg: "bg-indigo-500/10",
     border: "border-indigo-500/20",
     image: coachingImage,
+    scenarioImage: scenarioCoaching,
     oneLiner: "Offers reflective, actionable feedback after an interaction is complete.",
     need: "Support continuous improvement through personalized coaching",
     trigger: "After the interaction is complete, during reflection or review",
     value: "Builds specialist capability over time with specific, actionable feedback",
-    example: "Call complete. Insight: 'Great job de-escalating. Next time, try acknowledging the concern before explaining the policy — it tends to reduce follow-up calls.'",
     tier: "core",
   },
   {
@@ -108,11 +118,11 @@ const CATEGORIES = [
     bg: "bg-amber-500/10",
     border: "border-amber-500/20",
     image: preventiveImage,
+    scenarioImage: scenarioPreventive,
     oneLiner: "Anticipates and helps prevent negative outcomes before they occur.",
     need: "Stop escalations, repeat contacts, or trust breakdowns before they happen",
     trigger: "Early signals suggest a negative outcome is likely — rising frustration, repeated contact, or pattern mismatch",
     value: "Reduces escalations and repeat contacts by intervening at the right moment",
-    example: "Customer has called 3 times about the same issue + rising frustration. Intervention: 'Escalation risk detected. Summarize prior interactions and offer a concrete next step.'",
     tier: "extended",
   },
   {
@@ -122,11 +132,11 @@ const CATEGORIES = [
     bg: "bg-emerald-500/10",
     border: "border-emerald-500/20",
     image: opportunityImage,
+    scenarioImage: scenarioOpportunity,
     oneLiner: "Improves the customer's experience beyond baseline resolution.",
     need: "Elevate outcomes when there's a clear opportunity to help further",
     trigger: "Core issue resolved and an opportunity to meaningfully improve the experience is detected",
     value: "Leaves the customer better off — framed as their benefit, not a revenue play",
-    example: "Issue resolved. Customer has unused auto-alert feature. Suggestion: 'Customer may benefit from enabling automatic balance alerts to avoid this issue in the future.'",
     tier: "extended",
   },
   {
@@ -136,11 +146,11 @@ const CATEGORIES = [
     bg: "bg-cyan-500/10",
     border: "border-cyan-500/20",
     image: knowledgeImage,
+    scenarioImage: scenarioKnowledge,
     oneLiner: "Surfaces the right policy or process at the moment it's needed.",
     need: "Fill gaps in recall or training for complex or evolving procedures",
     trigger: "Specialist encounters a complex, updated, or infrequently used policy during a live interaction",
     value: "Ensures accurate guidance without manual searching, especially for newer specialists",
-    example: "Specialist navigates to refund flow. Micro-guidance: 'Updated policy (Jan 2026): Refunds over $200 now require supervisor approval. See KB-4421.'",
     tier: "extended",
   },
 ];
@@ -364,19 +374,27 @@ function CategoryCard({ category }: { category: typeof CATEGORIES[number] }) {
 
       {category.image && (
         <div className="mt-5 pt-4 border-t border-border/20">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">UI Example</p>
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">UI Pattern</p>
           <img
             src={category.image}
-            alt={`${category.name} UI example`}
+            alt={`${category.name} UI pattern`}
             className="w-full rounded-lg border border-border/30 shadow-lg shadow-black/20"
             data-testid={`img-category-${category.name.toLowerCase().replace(/\s+/g, "-")}`}
           />
         </div>
       )}
 
-      <div className="mt-4 pt-4 border-t border-border/20">
-        <p className="text-xs text-muted-foreground/70 italic leading-relaxed">"{category.example}"</p>
-      </div>
+      {category.scenarioImage && (
+        <div className="mt-4 pt-4 border-t border-border/20">
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Scenario Example</p>
+          <img
+            src={category.scenarioImage}
+            alt={`${category.name} scenario example`}
+            className="w-full rounded-lg border border-border/30 shadow-lg shadow-black/20"
+            data-testid={`img-scenario-${category.name.toLowerCase().replace(/\s+/g, "-")}`}
+          />
+        </div>
+      )}
     </Card>
   );
 }
