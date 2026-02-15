@@ -30,9 +30,9 @@ const QUESTIONS: Question[] = [
     subtext: "Strong suggestions prevent meaningful negative outcomes.",
     type: "single_choice",
     options: [
-      { id: "wrong_decision", label: "They may make a wrong or risky decision", value: 10, tags: ["risk_guardrail", "next_best_action", "preventive_intervention"] },
+      { id: "wrong_decision", label: "A wrong or risky decision is likely", value: 10, tags: ["risk_guardrail", "next_best_action", "preventive_intervention"] },
       { id: "compliance_breach", label: "Compliance violation or missing required step", value: 10, tags: ["risk_guardrail"] },
-      { id: "longer_resolution", label: "They may take longer to resolve the issue", value: 8, tags: ["next_best_action", "contextual_insight", "knowledge_bridging"] },
+      { id: "longer_resolution", label: "The issue takes longer to resolve", value: 8, tags: ["next_best_action", "contextual_insight", "knowledge_bridging"] },
       { id: "worse_experience", label: "The experience is slightly worse, but manageable", value: 5, tags: ["conversational_guidance", "opportunity_amplification"] },
       { id: "nothing", label: "Nothing meaningful changes", value: 0 },
     ]
