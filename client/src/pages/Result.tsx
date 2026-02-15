@@ -210,7 +210,19 @@ export default function Result() {
   }
 
   const { isRecommended, category, score, reasoning } = assessment;
-  const visualType = (assessment as any).visualType || "insight_panel";
+
+  const categoryToVisualType: Record<string, string> = {
+    "Next Best Action": "action_card",
+    "Conversational Guidance": "phrasing_bubble",
+    "Intelligent Contextual Insight": "insight_panel",
+    "Risk & Compliance Guardrail": "alert",
+    "Real-Time Call Health Indicator": "health_gauge",
+    "Post-Call Coaching Insight": "coaching_card",
+    "Preventive Intervention": "preventive_shield",
+    "Opportunity Amplification": "opportunity_spark",
+    "Knowledge Bridging": "knowledge_book",
+  };
+  const visualType = categoryToVisualType[category || ""] || "insight_panel";
 
   const theme = isRecommended
     ? {
