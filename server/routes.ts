@@ -16,7 +16,8 @@ const QUESTIONS: Question[] = [
     subtext: "A clear trigger is essential for contextual relevance.",
     type: "single_choice",
     options: [
-      { id: "decision_point", label: "At a clear decision point", value: 10, tags: ["next_best_action"] },
+      { id: "call_start", label: "At the start of a call, based on customer history or account data", value: 10, tags: ["preventive_intervention", "contextual_insight", "knowledge_bridging", "opportunity_amplification"] },
+      { id: "decision_point", label: "At a clear decision point during the interaction", value: 10, tags: ["next_best_action"] },
       { id: "utterance_context", label: "When customer utterance connects to relevant context", value: 10, tags: ["contextual_insight"] },
       { id: "emotion_confusion", label: "When the user sounds confused or frustrated", value: 10, tags: ["conversational_guidance", "real_time_health", "preventive_intervention"] },
       { id: "risk_threshold", label: "When a specific risk or compliance threshold is crossed", value: 10, tags: ["risk_guardrail", "preventive_intervention"] },
@@ -32,6 +33,7 @@ const QUESTIONS: Question[] = [
     options: [
       { id: "wrong_decision", label: "A wrong or risky decision is likely", value: 10, tags: ["risk_guardrail", "next_best_action", "preventive_intervention"] },
       { id: "compliance_breach", label: "Compliance violation or missing required step", value: 10, tags: ["risk_guardrail"] },
+      { id: "escalation_repeat", label: "Customer escalation or repeat contact is likely", value: 9, tags: ["preventive_intervention", "real_time_health"] },
       { id: "longer_resolution", label: "The issue takes longer to resolve", value: 8, tags: ["next_best_action", "contextual_insight", "knowledge_bridging"] },
       { id: "missed_opportunity", label: "A revenue or retention opportunity is missed", value: 8, tags: ["opportunity_amplification"] },
       { id: "worse_experience", label: "The experience is slightly worse, but manageable", value: 5, tags: ["conversational_guidance"] },
