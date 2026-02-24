@@ -27,9 +27,10 @@ export function QuizCard({ question, selectedOptionId, onSelect }: QuizCardProps
           </p>
         )}
 
-        <div className="space-y-3">
+        <div className={cn("space-y-3", question.options.length > 6 && "space-y-2")}>
           {question.options.map((option) => {
             const isSelected = selectedOptionId === option.id;
+            const isCompact = question.options.length > 6;
             
             return (
               <button
@@ -37,7 +38,8 @@ export function QuizCard({ question, selectedOptionId, onSelect }: QuizCardProps
                 onClick={() => onSelect(option.id)}
                 data-testid={`option-${option.id}`}
                 className={cn(
-                  "w-full text-left p-5 rounded-xl border transition-all duration-200 group relative",
+                  "w-full text-left rounded-xl border transition-all duration-200 group relative",
+                  isCompact ? "p-3.5" : "p-5",
                   isSelected 
                     ? "border-primary/60 bg-primary/10 shadow-lg shadow-primary/10" 
                     : "border-border/50 bg-card/50 hover:border-primary/30 hover:bg-card/80"
@@ -45,7 +47,8 @@ export function QuizCard({ question, selectedOptionId, onSelect }: QuizCardProps
               >
                 <div className="flex items-center justify-between relative z-10">
                   <span className={cn(
-                    "text-lg font-medium transition-colors",
+                    "font-medium transition-colors",
+                    isCompact ? "text-base" : "text-lg",
                     isSelected ? "text-primary" : "text-foreground"
                   )}>
                     {option.label}

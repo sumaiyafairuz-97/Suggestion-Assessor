@@ -33,7 +33,8 @@ const QUESTIONS: Question[] = [
       { id: "wrong_decision", label: "A wrong or risky decision is likely", value: 10, tags: ["risk_guardrail", "next_best_action", "preventive_intervention"] },
       { id: "compliance_breach", label: "Compliance violation or missing required step", value: 10, tags: ["risk_guardrail"] },
       { id: "longer_resolution", label: "The issue takes longer to resolve", value: 8, tags: ["next_best_action", "contextual_insight", "knowledge_bridging"] },
-      { id: "worse_experience", label: "The experience is slightly worse, but manageable", value: 5, tags: ["conversational_guidance", "opportunity_amplification"] },
+      { id: "missed_opportunity", label: "A revenue or retention opportunity is missed", value: 8, tags: ["opportunity_amplification"] },
+      { id: "worse_experience", label: "The experience is slightly worse, but manageable", value: 5, tags: ["conversational_guidance"] },
       { id: "nothing", label: "Nothing meaningful changes", value: 0 },
     ]
   },
@@ -43,10 +44,15 @@ const QUESTIONS: Question[] = [
     subtext: "This helps determine the category of the suggestion.",
     type: "single_choice",
     options: [
-      { id: "next_action", label: "Choosing the next best action", value: 10, tags: ["next_best_action"] },
-      { id: "phrasing", label: "Figuring out how to phrase something", value: 8, tags: ["conversational_guidance"] },
-      { id: "interpretation", label: "Understanding what a situation means (interpreting data)", value: 8, tags: ["contextual_insight", "preventive_intervention"] },
-      { id: "display_data", label: "Simply showing data (Information)", value: 2, tags: ["knowledge_bridging"] },
+      { id: "next_action", label: "Choosing the next best action or step", value: 10, tags: ["next_best_action"] },
+      { id: "phrasing", label: "Figuring out how to phrase or say something", value: 8, tags: ["conversational_guidance"] },
+      { id: "interpretation", label: "Understanding what a situation means (interpreting data)", value: 8, tags: ["contextual_insight"] },
+      { id: "risk_flagging", label: "Flagging a risk, violation, or compliance gap", value: 9, tags: ["risk_guardrail"] },
+      { id: "sentiment_tracking", label: "Monitoring the health or sentiment of the interaction", value: 8, tags: ["real_time_health"] },
+      { id: "coaching_feedback", label: "Providing coaching or feedback after an interaction", value: 7, tags: ["post_call_coaching"] },
+      { id: "preventing_issue", label: "Proactively preventing a problem before it escalates", value: 9, tags: ["preventive_intervention"] },
+      { id: "upsell_opportunity", label: "Spotting an upsell, cross-sell, or retention opportunity", value: 8, tags: ["opportunity_amplification"] },
+      { id: "display_data", label: "Surfacing knowledge or reference information", value: 6, tags: ["knowledge_bridging"] },
     ]
   },
   {
@@ -55,8 +61,9 @@ const QUESTIONS: Question[] = [
     type: "single_choice",
     options: [
       { id: "yes_clear", label: "Yes, a specific step or button press", value: 10, tags: ["next_best_action"] },
+      { id: "yes_prevent", label: "Yes, stop or change course to avoid a problem", value: 9, tags: ["risk_guardrail", "preventive_intervention"] },
       { id: "yes_soft", label: "Yes, a general strategy or approach", value: 7, tags: ["contextual_insight", "conversational_guidance", "opportunity_amplification"] },
-      { id: "no", label: "No, it's just helpful context", value: 3, tags: ["knowledge_bridging"] },
+      { id: "no", label: "No, it's just helpful context", value: 3, tags: ["knowledge_bridging", "post_call_coaching"] },
     ]
   },
   {
@@ -65,8 +72,8 @@ const QUESTIONS: Question[] = [
     subtext: "Personalization strengthens the candidacy of a suggestion.",
     type: "single_choice",
     options: [
-      { id: "highly_variable", label: "Critical for new hires, optional for experts", value: 10, tags: ["personalization", "knowledge_bridging"] },
-      { id: "universal_value", label: "Universally valuable (e.g., safety/compliance)", value: 8 },
+      { id: "highly_variable", label: "Critical for new hires, optional for experts", value: 10, tags: ["personalization", "knowledge_bridging", "post_call_coaching"] },
+      { id: "universal_value", label: "Universally valuable (e.g., safety/compliance)", value: 8, tags: ["risk_guardrail"] },
       { id: "interference_risk", label: "Might interfere with an expert's flow", value: 2 },
     ]
   },
@@ -77,8 +84,10 @@ const QUESTIONS: Question[] = [
     type: "single_choice",
     options: [
       { id: "faster_resolution", label: "Clearer and faster resolution", value: 10, tags: ["next_best_action"] },
-      { id: "reduced_frustration", label: "Reduced frustration or anxiety", value: 9, tags: ["conversational_guidance", "preventive_intervention"] },
+      { id: "risk_avoidance", label: "Avoiding a compliance failure or safety risk", value: 10, tags: ["risk_guardrail", "preventive_intervention"] },
+      { id: "reduced_frustration", label: "Reduced frustration or anxiety", value: 9, tags: ["conversational_guidance", "real_time_health"] },
       { id: "increased_confidence", label: "Increased confidence in the process", value: 8, tags: ["contextual_insight", "opportunity_amplification"] },
+      { id: "skill_improvement", label: "Better specialist performance over time", value: 7, tags: ["post_call_coaching"] },
       { id: "operational_only", label: "Operational efficiency only", value: 5 },
     ]
   },
@@ -89,7 +98,8 @@ const QUESTIONS: Question[] = [
     type: "single_choice",
     options: [
       { id: "complex_synthesis", label: "Yes, it synthesizes multiple signals", value: 9, tags: ["contextual_insight", "real_time_health", "preventive_intervention"] },
-      { id: "simple_lookup", label: "No, it's a direct 1:1 mapping (If A, then B)", value: 7, tags: ["knowledge_bridging"] },
+      { id: "pattern_detection", label: "Yes, it detects patterns or trends over time", value: 9, tags: ["opportunity_amplification", "post_call_coaching"] },
+      { id: "simple_lookup", label: "No, it's a direct 1:1 mapping (If A, then B)", value: 7, tags: ["knowledge_bridging", "risk_guardrail"] },
       { id: "no_data", label: "No data required", value: 5 },
     ]
   },
@@ -98,9 +108,10 @@ const QUESTIONS: Question[] = [
     text: "How time-sensitive is this guidance?",
     type: "single_choice",
     options: [
-      { id: "critical_moment", label: "Crucial to have at the exact decision moment", value: 10, tags: ["preventive_intervention"] },
-      { id: "within_workflow", label: "Useful anytime during the specific workflow", value: 7, tags: ["opportunity_amplification"] },
-      { id: "anytime", label: "Can be reviewed at the end of the day", value: 4, tags: ["post_call_coaching"] },
+      { id: "critical_moment", label: "Crucial to have at the exact decision moment", value: 10, tags: ["risk_guardrail", "preventive_intervention"] },
+      { id: "real_time", label: "Needs to update continuously during the interaction", value: 9, tags: ["real_time_health"] },
+      { id: "within_workflow", label: "Useful anytime during the specific workflow", value: 7, tags: ["next_best_action", "contextual_insight", "opportunity_amplification"] },
+      { id: "anytime", label: "Can be reviewed at the end of the day", value: 4, tags: ["post_call_coaching", "knowledge_bridging"] },
     ]
   }
 ];
@@ -128,7 +139,7 @@ function evaluateAssessment(responses: Record<string, string>) {
     }
   });
 
-  const maxPossibleScore = 77;
+  const maxPossibleScore = 79;
   const normalizedScore = (score / maxPossibleScore) * 100;
 
   let isRecommended = normalizedScore > 50;
