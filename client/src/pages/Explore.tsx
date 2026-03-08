@@ -10,7 +10,8 @@ import nbaImage1 from "@assets/NBA_Example_1_Login_Reset.png";
 import nbaImage2 from "@assets/NBA_Example_2_Billing_Credit.png";
 import cgImage1 from "@assets/CG_Example_1_Frustration.png";
 import cgImage2 from "@assets/CG_Example_2_Confusion.png";
-import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
+import iciImage1 from "@assets/ICI_Preview_1.png";
+import iciImage2 from "@assets/ICI_Preview_2.png";
 import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
 import healthImage from "@assets/Real-Time_Call_Health_Indicator_1770888912322.png";
 import coachingImage from "@assets/Post‑Call_Coaching_Insight_1770888912322.png";
@@ -63,7 +64,10 @@ const CATEGORIES = [
     color: "text-teal-400",
     bg: "bg-teal-500/10",
     border: "border-teal-500/20",
-    images: [{ src: insightImage, caption: "Synthesized insight from usage patterns and sentiment" }],
+    images: [
+      { src: iciImage1, caption: "Fee confusion pattern — visual guide recommendation for repeat caller" },
+      { src: iciImage2, caption: "Declining sentiment — goodwill credit suggestion for loyal customer" },
+    ],
     oneLiner: "Synthesizes multiple data points into a meaningful interpretation.",
     need: "Understand what a situation means, not just what it is",
     trigger: "Multiple data points combine into a pattern that requires interpretation",
