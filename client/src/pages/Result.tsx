@@ -5,12 +5,9 @@ import Layout from "@/components/Layout";
 import { useAssessment } from "@/hooks/use-assessments";
 import { cn } from "@/lib/utils";
 
-import nbaImage1 from "@assets/NBA_Example_1_Login_Reset.png";
-import nbaImage2 from "@assets/NBA_Example_2_Billing_Credit.png";
-import cgImage1 from "@assets/CG_Example_1_Frustration.png";
-import cgImage2 from "@assets/CG_Example_2_Confusion.png";
-import iciImage1 from "@assets/ICI_Preview_1.png";
-import iciImage2 from "@assets/ICI_Preview_2.png";
+import nbaImage from "@assets/Next_Best_Action_(NBA)_Card__1770888912321.png";
+import cgImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
+import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
 import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
 import healthImage from "@assets/Real-Time_Call_Health_Indicator_1770888912322.png";
 import coachingImage from "@assets/Post‑Call_Coaching_Insight_1770888912322.png";
@@ -24,18 +21,9 @@ interface VisualExample {
 }
 
 const IMAGE_MAP: Record<string, VisualExample[]> = {
-  action_card: [
-    { src: nbaImage1, caption: "Login issue — guided self-service password reset" },
-    { src: nbaImage2, caption: "Billing dispute — courtesy credit with context" },
-  ],
-  phrasing_bubble: [
-    { src: cgImage1, caption: "Frustration detected — empathetic phrasing for billing issue" },
-    { src: cgImage2, caption: "Confusion detected — simplified explanation for policy question" },
-  ],
-  insight_panel: [
-    { src: iciImage1, caption: "Fee confusion pattern — visual guide recommendation for repeat caller" },
-    { src: iciImage2, caption: "Declining sentiment — goodwill credit suggestion for loyal customer" },
-  ],
+  action_card: [{ src: nbaImage, caption: "Contextual next-best-action card with recommended steps" }],
+  phrasing_bubble: [{ src: cgImage, caption: "Conversational guidance prompt with suggested phrasing" }],
+  insight_panel: [{ src: insightImage, caption: "Synthesized insight from usage patterns and sentiment" }],
   alert: [{ src: riskImage, caption: "Compliance gap detected before call close" }],
   health_gauge: [{ src: healthImage, caption: "Live sentiment trend during an active call" }],
   coaching_card: [{ src: coachingImage, caption: "Post-call feedback on objection handling" }],

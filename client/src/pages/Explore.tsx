@@ -6,12 +6,9 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
-import nbaImage1 from "@assets/NBA_Example_1_Login_Reset.png";
-import nbaImage2 from "@assets/NBA_Example_2_Billing_Credit.png";
-import cgImage1 from "@assets/CG_Example_1_Frustration.png";
-import cgImage2 from "@assets/CG_Example_2_Confusion.png";
-import iciImage1 from "@assets/ICI_Preview_1.png";
-import iciImage2 from "@assets/ICI_Preview_2.png";
+import nbaImage from "@assets/Next_Best_Action_(NBA)_Card__1770888912321.png";
+import cgImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
+import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
 import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
 import healthImage from "@assets/Real-Time_Call_Health_Indicator_1770888912322.png";
 import coachingImage from "@assets/Post‑Call_Coaching_Insight_1770888912322.png";
@@ -32,10 +29,7 @@ const CATEGORIES = [
     color: "text-blue-400",
     bg: "bg-blue-500/10",
     border: "border-blue-500/20",
-    images: [
-      { src: nbaImage1, caption: "Login issue — guided self-service password reset" },
-      { src: nbaImage2, caption: "Billing dispute — courtesy credit with context" },
-    ],
+    images: [{ src: nbaImage, caption: "Contextual next-best-action card with recommended steps" }],
     oneLiner: "Recommends the single most relevant next step at a decision point.",
     need: "Reduce decision fatigue when multiple paths exist",
     trigger: "A clear decision point where the specialist must choose what to do next",
@@ -48,10 +42,7 @@ const CATEGORIES = [
     color: "text-violet-400",
     bg: "bg-violet-500/10",
     border: "border-violet-500/20",
-    images: [
-      { src: cgImage1, caption: "Frustration detected — empathetic phrasing for billing issue" },
-      { src: cgImage2, caption: "Confusion detected — simplified explanation for policy question" },
-    ],
+    images: [{ src: cgImage, caption: "Conversational guidance prompt with suggested phrasing" }],
     oneLiner: "Suggests phrasing, tone, or empathy cues during sensitive moments.",
     need: "Navigate emotionally charged or confusing conversations",
     trigger: "Frustration, confusion, or sensitive language detected in the conversation",
@@ -64,10 +55,7 @@ const CATEGORIES = [
     color: "text-teal-400",
     bg: "bg-teal-500/10",
     border: "border-teal-500/20",
-    images: [
-      { src: iciImage1, caption: "Fee confusion pattern — visual guide recommendation for repeat caller" },
-      { src: iciImage2, caption: "Declining sentiment — goodwill credit suggestion for loyal customer" },
-    ],
+    images: [{ src: insightImage, caption: "Synthesized insight from usage patterns and sentiment" }],
     oneLiner: "Synthesizes multiple data points into a meaningful interpretation.",
     need: "Understand what a situation means, not just what it is",
     trigger: "Multiple data points combine into a pattern that requires interpretation",
