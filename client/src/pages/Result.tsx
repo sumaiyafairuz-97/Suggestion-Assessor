@@ -53,7 +53,7 @@ function VisualPreview({ visualType, category }: { visualType: string; category:
           <img
             src={example.src}
             alt={`${category} UI example — ${example.caption}`}
-            className="w-full max-w-lg rounded-xl border border-border/30 shadow-lg shadow-black/20"
+            className="w-full max-w-sm rounded-xl border border-border/30 shadow-lg shadow-black/20"
             data-testid={`img-preview-${visualType}-${i}`}
           />
           <p className="text-xs text-muted-foreground text-center">
