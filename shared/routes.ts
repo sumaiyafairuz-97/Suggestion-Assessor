@@ -30,7 +30,7 @@ export const api = {
           id: z.string(),
           text: z.string(),
           subtext: z.string().optional(),
-          type: z.enum(['single_choice', 'boolean', 'slider']),
+          type: z.enum(['single_choice', 'multi_select', 'boolean', 'slider']),
           options: z.array(z.object({
             id: z.string(),
             label: z.string(),
@@ -47,7 +47,7 @@ export const api = {
       input: z.object({
         title: z.string().min(1, "Title is required"),
         description: z.string().optional(),
-        responses: z.record(z.string(), z.string()), // QuestionID -> OptionID
+        responses: z.record(z.string(), z.union([z.string(), z.array(z.string())])),
       }),
       responses: {
         201: z.custom<typeof assessments.$inferSelect>(), // Returns the full assessment with results

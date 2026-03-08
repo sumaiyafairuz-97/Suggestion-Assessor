@@ -11,6 +11,15 @@ EVEE Suggestion Fit Finder is an internal decision-support tool for product mana
 
 The app follows a simple flow: Welcome → Quiz → Result, with a History page to review past assessments.
 
+### Quiz Question Types
+- **Multi-select questions (4):** Q1 (trigger clarity), Q2 (missing guidance impact), Q3 (system help nature), Q6 (customer benefits) — users can pick multiple options; checkboxes shown; no auto-advance
+- **Single-choice questions (4):** Q4 (actionability), Q5 (specialist variability), Q7 (data complexity), Q8 (timeliness) — radio buttons; auto-advances on selection
+
+### Multi-Select Scoring
+- **Score per question:** takes the MAX value among selected options (prevents score inflation)
+- **Tags per question:** union of all tags from selected options, each unique tag counted once per question (prevents tag inflation)
+- Responses stored as `Record<string, string | string[]>` — backward compatible with existing single-answer assessments
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.

@@ -33,7 +33,7 @@ export const insertAssessmentSchema = createInsertSchema(assessments).omit({
 // === DOMAIN TYPES ===
 
 // We'll define the structure of the Quiz/Decision flow here so both ends agree
-export type QuestionType = 'single_choice' | 'boolean' | 'slider';
+export type QuestionType = 'single_choice' | 'multi_select' | 'boolean' | 'slider';
 
 export interface AnswerOption {
   id: string;
@@ -62,7 +62,7 @@ export interface AssessmentResult {
 export type CreateAssessmentRequest = {
   title: string;
   description?: string;
-  responses: Record<string, string>; // questionId -> optionId
+  responses: Record<string, string | string[]>; // questionId -> optionId(s)
 };
 
 export type AssessmentResponse = typeof assessments.$inferSelect;

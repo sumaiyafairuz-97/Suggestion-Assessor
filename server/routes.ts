@@ -14,7 +14,7 @@ const QUESTIONS: Question[] = [
     id: "trigger_clarity",
     text: "When would this guidance appear?",
     subtext: "A clear trigger is essential for contextual relevance.",
-    type: "single_choice",
+    type: "multi_select",
     options: [
       { id: "call_start", label: "At the start of a call, based on customer history or account data", value: 10, tags: ["preventive_intervention", "contextual_insight", "knowledge_bridging", "opportunity_amplification"] },
       { id: "decision_point", label: "At a clear decision point during the interaction", value: 10, tags: ["next_best_action"] },
@@ -29,7 +29,7 @@ const QUESTIONS: Question[] = [
     id: "missing_guidance_impact",
     text: "What happens if the user does NOT get this guidance?",
     subtext: "Strong suggestions prevent meaningful negative outcomes.",
-    type: "single_choice",
+    type: "multi_select",
     options: [
       { id: "wrong_decision", label: "A wrong or risky decision is likely", value: 10, tags: ["risk_guardrail", "next_best_action", "preventive_intervention"] },
       { id: "compliance_breach", label: "Compliance violation or missing required step", value: 10, tags: ["risk_guardrail"] },
@@ -44,7 +44,7 @@ const QUESTIONS: Question[] = [
     id: "system_help_nature",
     text: "What is the system actually helping with?",
     subtext: "This helps determine the category of the suggestion.",
-    type: "single_choice",
+    type: "multi_select",
     options: [
       { id: "next_action", label: "Choosing the next best action or step", value: 10, tags: ["next_best_action"] },
       { id: "phrasing", label: "Figuring out how to phrase or say something", value: 8, tags: ["conversational_guidance"] },
@@ -81,9 +81,9 @@ const QUESTIONS: Question[] = [
   },
   {
     id: "customer_outcome_clarity",
-    text: "What is the primary customer benefit?",
+    text: "What are the customer benefits?",
     subtext: "AI suggestions should explicitly advance customer outcomes.",
-    type: "single_choice",
+    type: "multi_select",
     options: [
       { id: "faster_resolution", label: "Clearer and faster resolution", value: 10, tags: ["next_best_action"] },
       { id: "risk_avoidance", label: "Avoiding a compliance failure or safety risk", value: 10, tags: ["risk_guardrail", "preventive_intervention"] },
@@ -121,24 +121,33 @@ const QUESTIONS: Question[] = [
 const NEW_CATEGORIES = new Set(["preventive_intervention", "opportunity_amplification", "knowledge_bridging"]);
 const NEW_CATEGORY_MIN_TAGS = 3;
 
-function evaluateAssessment(responses: Record<string, string>) {
+function evaluateAssessment(responses: Record<string, string | string[]>) {
   let score = 0;
   const tagCounts: Record<string, number> = {};
 
-  Object.entries(responses).forEach(([questionId, optionId]) => {
+  Object.entries(responses).forEach(([questionId, optionIds]) => {
     const question = QUESTIONS.find(q => q.id === questionId);
     if (!question) return;
 
-    const option = question.options.find(o => o.id === optionId);
-    if (!option) return;
+    const ids = Array.isArray(optionIds) ? optionIds : [optionIds];
+    const selectedOptions = ids
+      .map(id => question.options.find(o => o.id === id))
+      .filter(Boolean) as typeof question.options;
 
-    score += option.value;
+    if (selectedOptions.length === 0) return;
 
-    if (option.tags) {
-      option.tags.forEach(tag => {
-        tagCounts[tag] = (tagCounts[tag] || 0) + 1;
-      });
-    }
+    const maxValue = Math.max(...selectedOptions.map(o => o.value));
+    score += maxValue;
+
+    const tagsForQuestion = new Set<string>();
+    selectedOptions.forEach(option => {
+      if (option.tags) {
+        option.tags.forEach(tag => tagsForQuestion.add(tag));
+      }
+    });
+    tagsForQuestion.forEach(tag => {
+      tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+    });
   });
 
   const maxPossibleScore = 79;
@@ -320,7 +329,7 @@ export async function registerRoutes(
       return res.status(404).json({ message: "Assessment not found" });
     }
     
-    const result = evaluateAssessment(assessment.answers as Record<string, string>);
+    const result = evaluateAssessment(assessment.answers as Record<string, string | string[]>);
     
     res.json({
         ...assessment,

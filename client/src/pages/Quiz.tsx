@@ -20,21 +20,32 @@ export default function Quiz() {
   const { mutate: createAssessment, isPending: isSubmitting } = useCreateAssessment();
 
   const [currentStep, setCurrentStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
 
   const totalSteps = questions?.length || 0;
   const currentQuestion = questions?.[currentStep];
   const progress = totalSteps > 0 ? ((currentStep + 1) / totalSteps) * 100 : 0;
+  const isMultiSelect = currentQuestion?.type === "multi_select";
 
   const handleSelectOption = (optionId: string) => {
     if (!currentQuestion) return;
-    setAnswers(prev => ({ ...prev, [currentQuestion.id]: optionId }));
-    
-    setTimeout(() => {
+
+    if (isMultiSelect) {
+      setAnswers(prev => {
+        const current = (prev[currentQuestion.id] as string[]) || [];
+        const updated = current.includes(optionId)
+          ? current.filter(id => id !== optionId)
+          : [...current, optionId];
+        return { ...prev, [currentQuestion.id]: updated };
+      });
+    } else {
+      setAnswers(prev => ({ ...prev, [currentQuestion.id]: optionId }));
+      setTimeout(() => {
         if (currentStep < totalSteps - 1) {
-            setCurrentStep(prev => prev + 1);
+          setCurrentStep(prev => prev + 1);
         }
-    }, 250);
+      }, 250);
+    }
   };
 
   const handleNext = () => {
@@ -62,7 +73,18 @@ export default function Quiz() {
   };
 
   const isLastStep = currentStep === totalSteps - 1;
-  const canProceed = currentQuestion && answers[currentQuestion.id];
+  const currentAnswer = currentQuestion ? answers[currentQuestion.id] : undefined;
+  const canProceed = currentAnswer
+    ? Array.isArray(currentAnswer) ? currentAnswer.length > 0 : true
+    : false;
+
+  const selectedOptionIds = currentQuestion
+    ? Array.isArray(answers[currentQuestion.id])
+      ? (answers[currentQuestion.id] as string[])
+      : answers[currentQuestion.id]
+        ? [answers[currentQuestion.id] as string]
+        : []
+    : [];
 
   if (isLoadingQuestions) {
     return (
@@ -108,7 +130,7 @@ export default function Quiz() {
                 <QuizCard 
                     key={currentQuestion.id}
                     question={currentQuestion}
-                    selectedOptionId={answers[currentQuestion.id]}
+                    selectedOptionIds={selectedOptionIds}
                     onSelect={handleSelectOption}
                 />
                 )}
