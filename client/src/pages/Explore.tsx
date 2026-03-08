@@ -8,7 +8,8 @@ import { Card } from "@/components/ui/card";
 
 import nbaImage1 from "@assets/NBA_Example_1_Login_Reset.png";
 import nbaImage2 from "@assets/NBA_Example_2_Billing_Credit.png";
-import conversationalImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
+import cgImage1 from "@assets/CG_Example_1_Frustration.png";
+import cgImage2 from "@assets/CG_Example_2_Confusion.png";
 import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
 import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
 import healthImage from "@assets/Real-Time_Call_Health_Indicator_1770888912322.png";
@@ -46,7 +47,10 @@ const CATEGORIES = [
     color: "text-violet-400",
     bg: "bg-violet-500/10",
     border: "border-violet-500/20",
-    images: [{ src: conversationalImage, caption: "Empathy-driven phrasing during a frustration moment" }],
+    images: [
+      { src: cgImage1, caption: "Frustration detected — empathetic phrasing for billing issue" },
+      { src: cgImage2, caption: "Confusion detected — simplified explanation for policy question" },
+    ],
     oneLiner: "Suggests phrasing, tone, or empathy cues during sensitive moments.",
     need: "Navigate emotionally charged or confusing conversations",
     trigger: "Frustration, confusion, or sensitive language detected in the conversation",
