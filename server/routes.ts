@@ -19,7 +19,7 @@ const QUESTIONS: Question[] = [
       { id: "call_start", label: "At the start of a call, based on customer history or account data", value: 10, tags: ["preventive_intervention", "contextual_insight", "knowledge_bridging", "opportunity_amplification"] },
       { id: "decision_point", label: "At a clear decision point during the interaction", value: 10, tags: ["next_best_action"] },
       { id: "utterance_context", label: "When customer utterance connects to relevant context", value: 10, tags: ["contextual_insight"] },
-      { id: "emotion_confusion", label: "When the user sounds confused or frustrated", value: 10, tags: ["conversational_guidance", "real_time_health", "preventive_intervention"] },
+      { id: "emotion_confusion", label: "When the customer sounds confused or frustrated", value: 10, tags: ["conversational_guidance", "real_time_health", "preventive_intervention"] },
       { id: "risk_threshold", label: "When a specific risk or compliance threshold is crossed", value: 10, tags: ["risk_guardrail", "preventive_intervention"] },
       { id: "completion", label: "Only after the task is complete", value: 5, tags: ["post_call_coaching"] },
       { id: "continuous", label: "Continuously, without a specific trigger", value: 0 },
