@@ -366,10 +366,13 @@ export default function Result() {
                 transition={{ delay: 0.3 }}
                 className="bg-card/80 backdrop-blur rounded-2xl p-8 border border-border/50"
               >
-                <h3 className="text-lg font-bold mb-6 flex items-center gap-2" data-testid="text-visual-heading">
+                <h3 className="text-lg font-bold mb-1 flex items-center gap-2" data-testid="text-visual-heading">
                   <Sparkles className="w-5 h-5 text-primary" />
-                  What this looks like in-product
+                  UI Pattern Example
                 </h3>
+                <p className="text-xs text-muted-foreground mb-6">
+                  This is a general example of how this suggestion type could appear — not a design for your specific use case.
+                </p>
                 <VisualPreview visualType={visualType} category={category || ""} />
               </motion.div>
             )}
