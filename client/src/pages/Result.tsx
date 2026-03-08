@@ -1,9 +1,10 @@
 import { useRoute, useLocation, Link } from "wouter";
 import { motion } from "framer-motion";
-import { Loader2, CheckCircle, XCircle, RefreshCcw, Share2, Sparkles, AlertTriangle, MessageSquareText, BrainCircuit, Activity, BookOpen, Send, Info, Compass } from "lucide-react";
+import { Loader2, CheckCircle, XCircle, RefreshCcw, Share2, Sparkles, AlertTriangle, MessageSquareText, BrainCircuit, Activity, BookOpen, Send, Info, Compass, ChevronDown, HelpCircle, CheckSquare } from "lucide-react";
 import Layout from "@/components/Layout";
-import { useAssessment } from "@/hooks/use-assessments";
+import { useAssessment, useQuestions } from "@/hooks/use-assessments";
 import { cn } from "@/lib/utils";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 import nbaImage from "@assets/Next_Best_Action_(NBA)_Card__1770888912321.png";
 import cgImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
@@ -183,6 +184,53 @@ function ScoreRing({ score, isRecommended }: { score: number; isRecommended: boo
   );
 }
 
+function AnswerBreakdown({ answers }: { answers: Record<string, string | string[]> }) {
+  const { data: questions, isLoading } = useQuestions();
+
+  if (isLoading || !questions) return null;
+
+  const answeredQuestions = questions.filter(q => answers[q.id] !== undefined);
+  if (answeredQuestions.length === 0) return null;
+
+  return (
+    <Accordion type="single" collapsible className="w-full">
+      <AccordionItem value="answers" className="border-border/30">
+        <AccordionTrigger className="text-sm font-semibold text-muted-foreground uppercase tracking-wider hover:no-underline py-3" data-testid="button-toggle-answers">
+          <span className="flex items-center gap-2">
+            <CheckSquare className="w-4 h-4" />
+            Your Answers ({answeredQuestions.length} questions)
+          </span>
+        </AccordionTrigger>
+        <AccordionContent>
+          <div className="space-y-4 pt-2">
+            {answeredQuestions.map((question, idx) => {
+              const rawAnswer = answers[question.id];
+              const selectedIds = Array.isArray(rawAnswer) ? rawAnswer : [rawAnswer];
+              const selectedLabels = selectedIds
+                .map(id => question.options.find(o => o.id === id)?.label || id)
+                .filter(Boolean);
+
+              return (
+                <div key={question.id} className="p-4 bg-secondary/20 rounded-xl border border-border/20" data-testid={`card-answer-${idx}`}>
+                  <p className="text-xs text-muted-foreground mb-1.5">Q{idx + 1}</p>
+                  <p className="text-sm font-medium text-foreground mb-2">{question.text}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedLabels.map((label, i) => (
+                      <span key={i} className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary border border-primary/20 rounded-lg px-2.5 py-1">
+                        {label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+
 export default function Result() {
   const [_, params] = useRoute("/result/:id");
   const [__, setLocation] = useLocation();
@@ -304,6 +352,10 @@ export default function Result() {
                 </div>
 
                 <ResultDetails category={category || ""} isRecommended={isRecommended} />
+
+                {assessment.answers && (
+                  <AnswerBreakdown answers={assessment.answers as Record<string, string | string[]>} />
+                )}
               </div>
             </div>
 
@@ -327,6 +379,12 @@ export default function Result() {
             <div className="bg-card/80 backdrop-blur rounded-2xl p-6 border border-border/50 glow-border">
               <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-6 text-center">Fit Score</h3>
               <ScoreRing score={score} isRecommended={isRecommended} />
+              <div className="mt-5 flex items-start gap-2 p-3 rounded-lg bg-secondary/20 border border-border/20">
+                <HelpCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                <p className="text-xs text-muted-foreground leading-relaxed" data-testid="text-score-explanation">
+                  This measures how well your use case aligns with an AI suggestion pattern — not how valuable your idea is. A lower score just means it may be better served by other approaches.
+                </p>
+              </div>
             </div>
 
             <div className="bg-card/80 backdrop-blur rounded-2xl p-6 border border-border/50 space-y-4">
