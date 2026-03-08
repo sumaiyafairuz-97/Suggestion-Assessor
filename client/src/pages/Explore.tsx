@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
-import nbaImage from "@assets/Next_Best_Action_(NBA)_Card__1770888912321.png";
+import nbaImage1 from "@assets/NBA_Example_1_Login_Reset.png";
+import nbaImage2 from "@assets/NBA_Example_2_Billing_Credit.png";
 import conversationalImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
 import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
 import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
@@ -16,6 +17,11 @@ import preventiveImage from "@assets/Preventive_Intervention_Card.png";
 import opportunityImage from "@assets/Opportunity_Amplification_Card.png";
 import knowledgeImage from "@assets/Knowledge_Bridging_Card.png";
 
+interface VisualExample {
+  src: string;
+  caption: string;
+}
+
 
 const CATEGORIES = [
   {
@@ -24,7 +30,10 @@ const CATEGORIES = [
     color: "text-blue-400",
     bg: "bg-blue-500/10",
     border: "border-blue-500/20",
-    image: nbaImage,
+    images: [
+      { src: nbaImage1, caption: "Login issue — guided self-service password reset" },
+      { src: nbaImage2, caption: "Billing dispute — courtesy credit with context" },
+    ],
     oneLiner: "Recommends the single most relevant next step at a decision point.",
     need: "Reduce decision fatigue when multiple paths exist",
     trigger: "A clear decision point where the specialist must choose what to do next",
@@ -37,7 +46,7 @@ const CATEGORIES = [
     color: "text-violet-400",
     bg: "bg-violet-500/10",
     border: "border-violet-500/20",
-    image: conversationalImage,
+    images: [{ src: conversationalImage, caption: "Empathy-driven phrasing during a frustration moment" }],
     oneLiner: "Suggests phrasing, tone, or empathy cues during sensitive moments.",
     need: "Navigate emotionally charged or confusing conversations",
     trigger: "Frustration, confusion, or sensitive language detected in the conversation",
@@ -50,7 +59,7 @@ const CATEGORIES = [
     color: "text-teal-400",
     bg: "bg-teal-500/10",
     border: "border-teal-500/20",
-    image: insightImage,
+    images: [{ src: insightImage, caption: "Synthesized insight from usage patterns and sentiment" }],
     oneLiner: "Synthesizes multiple data points into a meaningful interpretation.",
     need: "Understand what a situation means, not just what it is",
     trigger: "Multiple data points combine into a pattern that requires interpretation",
@@ -63,7 +72,7 @@ const CATEGORIES = [
     color: "text-red-400",
     bg: "bg-red-500/10",
     border: "border-red-500/20",
-    image: riskImage,
+    images: [{ src: riskImage, caption: "Compliance gap detected before call close" }],
     oneLiner: "Alerts when required steps are missing or a risk threshold is crossed.",
     need: "Prevent compliance violations and costly errors",
     trigger: "A required step is about to be skipped or a compliance threshold is crossed",
@@ -76,7 +85,7 @@ const CATEGORIES = [
     color: "text-orange-400",
     bg: "bg-orange-500/10",
     border: "border-orange-500/20",
-    image: healthImage,
+    images: [{ src: healthImage, caption: "Live sentiment trend during an active call" }],
     oneLiner: "Monitors interaction quality and flags negative trends as they develop.",
     need: "Course-correct before an interaction deteriorates",
     trigger: "Sentiment or quality trends negatively during a live conversation",
@@ -89,7 +98,7 @@ const CATEGORIES = [
     color: "text-indigo-400",
     bg: "bg-indigo-500/10",
     border: "border-indigo-500/20",
-    image: coachingImage,
+    images: [{ src: coachingImage, caption: "Post-call feedback on objection handling" }],
     oneLiner: "Offers reflective, actionable feedback after an interaction is complete.",
     need: "Support continuous improvement through personalized coaching",
     trigger: "After the interaction is complete, during reflection or review",
@@ -102,7 +111,7 @@ const CATEGORIES = [
     color: "text-amber-400",
     bg: "bg-amber-500/10",
     border: "border-amber-500/20",
-    image: preventiveImage,
+    images: [{ src: preventiveImage, caption: "Escalation risk from repeated contact and rising frustration" }],
     oneLiner: "Anticipates and helps prevent negative outcomes before they occur.",
     need: "Stop escalations, repeat contacts, or trust breakdowns before they happen",
     trigger: "Early signals suggest a negative outcome is likely — rising frustration, repeated contact, or pattern mismatch",
@@ -115,7 +124,7 @@ const CATEGORIES = [
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
     border: "border-emerald-500/20",
-    image: opportunityImage,
+    images: [{ src: opportunityImage, caption: "Unused feature detected after successful resolution" }],
     oneLiner: "Improves the customer's experience beyond baseline resolution.",
     need: "Elevate outcomes when there's a clear opportunity to help further",
     trigger: "Core issue resolved and an opportunity to meaningfully improve the experience is detected",
@@ -128,7 +137,7 @@ const CATEGORIES = [
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
     border: "border-cyan-500/20",
-    image: knowledgeImage,
+    images: [{ src: knowledgeImage, caption: "Updated refund policy surfaced during live interaction" }],
     oneLiner: "Surfaces the right policy or process at the moment it's needed.",
     need: "Fill gaps in recall or training for complex or evolving procedures",
     trigger: "Specialist encounters a complex, updated, or infrequently used policy during a live interaction",
@@ -354,15 +363,27 @@ function CategoryCard({ category }: { category: typeof CATEGORIES[number] }) {
         </div>
       </div>
 
-      {category.image && (
+      {category.images && category.images.length > 0 && (
         <div className="mt-5 pt-4 border-t border-border/20">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">UI Pattern</p>
-          <img
-            src={category.image}
-            alt={`${category.name} UI pattern`}
-            className="w-full rounded-lg border border-border/30 shadow-lg shadow-black/20"
-            data-testid={`img-category-${category.name.toLowerCase().replace(/\s+/g, "-")}`}
-          />
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+            {category.images.length > 1 ? "UI Patterns" : "UI Pattern"}
+          </p>
+          <div className="flex flex-col gap-4">
+            {category.images.map((example, i) => (
+              <div key={i}>
+                {category.images.length > 1 && (
+                  <p className="text-xs font-medium text-primary/70 mb-2">Example {i + 1}</p>
+                )}
+                <img
+                  src={example.src}
+                  alt={`${category.name} UI pattern — ${example.caption}`}
+                  className="w-full rounded-lg border border-border/30 shadow-lg shadow-black/20"
+                  data-testid={`img-category-${category.name.toLowerCase().replace(/\s+/g, "-")}-${i}`}
+                />
+                <p className="text-xs text-muted-foreground mt-2">{example.caption}</p>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

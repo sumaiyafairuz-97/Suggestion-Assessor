@@ -45,7 +45,7 @@ export function useCreateAssessment() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async (data: { title: string; description?: string; responses: Record<string, string> }) => {
+    mutationFn: async (data: { title: string; description?: string; responses: Record<string, string | string[]> }) => {
       const res = await fetch(api.assessments.create.path, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

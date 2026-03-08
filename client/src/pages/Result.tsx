@@ -5,7 +5,8 @@ import Layout from "@/components/Layout";
 import { useAssessment } from "@/hooks/use-assessments";
 import { cn } from "@/lib/utils";
 
-import nbaImage from "@assets/Next_Best_Action_(NBA)_Card__1770888912321.png";
+import nbaImage1 from "@assets/NBA_Example_1_Login_Reset.png";
+import nbaImage2 from "@assets/NBA_Example_2_Billing_Credit.png";
 import conversationalImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
 import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
 import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
@@ -15,38 +16,53 @@ import preventiveImage from "@assets/Preventive_Intervention_Card.png";
 import opportunityImage from "@assets/Opportunity_Amplification_Card.png";
 import knowledgeImage from "@assets/Knowledge_Bridging_Card.png";
 
+interface VisualExample {
+  src: string;
+  caption: string;
+}
+
+const IMAGE_MAP: Record<string, VisualExample[]> = {
+  action_card: [
+    { src: nbaImage1, caption: "Login issue — guided self-service password reset" },
+    { src: nbaImage2, caption: "Billing dispute — courtesy credit with context" },
+  ],
+  phrasing_bubble: [{ src: conversationalImage, caption: "Empathy-driven phrasing during a frustration moment" }],
+  insight_panel: [{ src: insightImage, caption: "Synthesized insight from usage patterns and sentiment" }],
+  alert: [{ src: riskImage, caption: "Compliance gap detected before call close" }],
+  health_gauge: [{ src: healthImage, caption: "Live sentiment trend during an active call" }],
+  coaching_card: [{ src: coachingImage, caption: "Post-call feedback on objection handling" }],
+  preventive_shield: [{ src: preventiveImage, caption: "Escalation risk from repeated contact and rising frustration" }],
+  opportunity_spark: [{ src: opportunityImage, caption: "Unused feature detected after successful resolution" }],
+  knowledge_book: [{ src: knowledgeImage, caption: "Updated refund policy surfaced during live interaction" }],
+};
+
 function VisualPreview({ visualType, category }: { visualType: string; category: string }) {
-  const imageMap: Record<string, string> = {
-    action_card: nbaImage,
-    phrasing_bubble: conversationalImage,
-    insight_panel: insightImage,
-    alert: riskImage,
-    health_gauge: healthImage,
-    coaching_card: coachingImage,
-    preventive_shield: preventiveImage,
-    opportunity_spark: opportunityImage,
-    knowledge_book: knowledgeImage,
-  };
+  const examples = IMAGE_MAP[visualType];
 
-  const image = imageMap[visualType];
+  if (!examples || examples.length === 0) return null;
 
-  if (image) {
-    return (
-      <div className="flex flex-col items-center gap-4">
-        <img
-          src={image}
-          alt={`${category} UI example`}
-          className="w-full max-w-lg rounded-xl border border-border/30 shadow-lg shadow-black/20"
-          data-testid={`img-preview-${visualType}`}
-        />
-        <p className="text-xs text-muted-foreground text-center">
-          Example of how a <span className="font-medium text-foreground">{category}</span> appears in-product
-        </p>
-      </div>
-    );
-  }
-
-  return null;
+  return (
+    <div className="flex flex-col gap-6">
+      {examples.map((example, i) => (
+        <div key={i} className="flex flex-col items-center gap-3">
+          {examples.length > 1 && (
+            <p className="text-xs font-semibold text-primary/70 uppercase tracking-wider self-start">
+              Example {i + 1}
+            </p>
+          )}
+          <img
+            src={example.src}
+            alt={`${category} UI example — ${example.caption}`}
+            className="w-full max-w-lg rounded-xl border border-border/30 shadow-lg shadow-black/20"
+            data-testid={`img-preview-${visualType}-${i}`}
+          />
+          <p className="text-xs text-muted-foreground text-center">
+            {example.caption}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 function ResultDetails({ category, isRecommended }: { category: string; isRecommended: boolean }) {
