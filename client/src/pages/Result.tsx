@@ -6,15 +6,27 @@ import { useAssessment, useQuestions } from "@/hooks/use-assessments";
 import { cn } from "@/lib/utils";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-import nbaImage from "@assets/Next_Best_Action_(NBA)_Card__1770888912321.png";
+import nbaImage1 from "@assets/Next_Best_Action_1_1773043345528.png";
+import nbaImage2 from "@assets/Next_Best_Action-2_1773043345529.png";
+import nbaImage3 from "@assets/Next_Best_Action_3_1773043345529.png";
 import cgImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
 import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
-import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
-import healthImage from "@assets/Real-Time_Call_Health_Indicator_1770888912322.png";
+import riskImage1 from "@assets/Risk_&_Compliance_Guardrail_1_1773043345528.png";
+import riskImage2 from "@assets/Risk_&_Compliance_Guardrail_2_1773043345528.png";
+import riskImage3 from "@assets/Risk_&_Compliance_Guardrail_3_1773043345528.png";
+import healthImage1 from "@assets/Real-Time_Call_Health_Indicator_1_1773043345527.png";
+import healthImage2 from "@assets/Real-Time_Call_Health_Indicator_2_1773043345527.png";
+import healthImage3 from "@assets/Real-Time_Call_Health_Indicator_3_1773043345527.png";
 import coachingImage from "@assets/Post‑Call_Coaching_Insight_1770888912322.png";
-import preventiveImage from "@assets/Preventive_Intervention_Card.png";
-import opportunityImage from "@assets/Opportunity_Amplification_Card.png";
-import knowledgeImage from "@assets/Knowledge_Bridging_Card.png";
+import preventiveImage1 from "@assets/Preventive_Intervention_1_1773043345526.png";
+import preventiveImage2 from "@assets/Preventive_Intervention_2_1773043345526.png";
+import preventiveImage3 from "@assets/Preventive_Intervention_3_1773043345527.png";
+import opportunityImage1 from "@assets/Opportunity_Amplification_1_1773043345524.png";
+import opportunityImage2 from "@assets/Opportunity_Amplification_2_1773043345525.png";
+import opportunityImage3 from "@assets/Opportunity_Amplification_3_1773043345526.png";
+import knowledgeImage1 from "@assets/Knowledge_Bridging_1_1773043345522.png";
+import knowledgeImage2 from "@assets/Knowledge_Bridging_2_1773043345523.png";
+import knowledgeImage3 from "@assets/Knowledge_Bridging_3_1773043345523.png";
 
 interface VisualExample {
   src: string;
@@ -22,15 +34,39 @@ interface VisualExample {
 }
 
 const IMAGE_MAP: Record<string, VisualExample[]> = {
-  action_card: [{ src: nbaImage, caption: "Contextual next-best-action card with recommended steps" }],
+  action_card: [
+    { src: nbaImage1, caption: "Fraud claim — file dispute and issue temp credit" },
+    { src: nbaImage2, caption: "Mobile deposit — walk through feature setup" },
+    { src: nbaImage3, caption: "Overdraft fee — waive as courtesy for good history" },
+  ],
   phrasing_bubble: [{ src: cgImage, caption: "Conversational guidance prompt with suggested phrasing" }],
   insight_panel: [{ src: insightImage, caption: "Synthesized insight from usage patterns and sentiment" }],
-  alert: [{ src: riskImage, caption: "Compliance gap detected before call close" }],
-  health_gauge: [{ src: healthImage, caption: "Live sentiment trend during an active call" }],
+  alert: [
+    { src: riskImage1, caption: "Reg E dispute timeframe — outside 60-day window" },
+    { src: riskImage2, caption: "Collections disclosure — Mini Miranda required" },
+    { src: riskImage3, caption: "Authentication failed — additional verification needed" },
+  ],
+  health_gauge: [
+    { src: healthImage1, caption: "Call going well — positive sentiment, good time for feedback" },
+    { src: healthImage2, caption: "Customer losing patience — impatient sentiment, needs attention" },
+    { src: healthImage3, caption: "Escalation likely — angry sentiment, immediate action needed" },
+  ],
   coaching_card: [{ src: coachingImage, caption: "Post-call feedback on objection handling" }],
-  preventive_shield: [{ src: preventiveImage, caption: "Escalation risk from repeated contact and rising frustration" }],
-  opportunity_spark: [{ src: opportunityImage, caption: "Unused feature detected after successful resolution" }],
-  knowledge_book: [{ src: knowledgeImage, caption: "Updated refund policy surfaced during live interaction" }],
+  preventive_shield: [
+    { src: preventiveImage1, caption: "Supervisor request — acknowledge concern and offer resolution" },
+    { src: preventiveImage2, caption: "Charge-off risk — present settlement before it's too late" },
+    { src: preventiveImage3, caption: "Account closure warning — retention needed" },
+  ],
+  opportunity_spark: [
+    { src: opportunityImage1, caption: "Cross-sell — pre-approved credit card for checking customer" },
+    { src: opportunityImage2, caption: "Expansion — savings account for high-balance customer" },
+    { src: opportunityImage3, caption: "Retention — overdraft protection to save on fees" },
+  ],
+  knowledge_book: [
+    { src: knowledgeImage1, caption: "Chargeback process — dispute procedure and timeframes" },
+    { src: knowledgeImage2, caption: "Password reset — step-by-step mobile app procedure" },
+    { src: knowledgeImage3, caption: "Collections payment options — plan policies and authority" },
+  ],
 };
 
 function VisualPreview({ visualType, category }: { visualType: string; category: string }) {

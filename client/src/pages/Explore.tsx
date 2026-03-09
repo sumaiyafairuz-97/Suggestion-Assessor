@@ -6,15 +6,27 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
-import nbaImage from "@assets/Next_Best_Action_(NBA)_Card__1770888912321.png";
+import nbaImage1 from "@assets/Next_Best_Action_1_1773043345528.png";
+import nbaImage2 from "@assets/Next_Best_Action-2_1773043345529.png";
+import nbaImage3 from "@assets/Next_Best_Action_3_1773043345529.png";
 import cgImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
 import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
-import riskImage from "@assets/Risk_&_Compliance_Guardrail_1770888912322.png";
-import healthImage from "@assets/Real-Time_Call_Health_Indicator_1770888912322.png";
+import riskImage1 from "@assets/Risk_&_Compliance_Guardrail_1_1773043345528.png";
+import riskImage2 from "@assets/Risk_&_Compliance_Guardrail_2_1773043345528.png";
+import riskImage3 from "@assets/Risk_&_Compliance_Guardrail_3_1773043345528.png";
+import healthImage1 from "@assets/Real-Time_Call_Health_Indicator_1_1773043345527.png";
+import healthImage2 from "@assets/Real-Time_Call_Health_Indicator_2_1773043345527.png";
+import healthImage3 from "@assets/Real-Time_Call_Health_Indicator_3_1773043345527.png";
 import coachingImage from "@assets/Post‑Call_Coaching_Insight_1770888912322.png";
-import preventiveImage from "@assets/Preventive_Intervention_Card.png";
-import opportunityImage from "@assets/Opportunity_Amplification_Card.png";
-import knowledgeImage from "@assets/Knowledge_Bridging_Card.png";
+import preventiveImage1 from "@assets/Preventive_Intervention_1_1773043345526.png";
+import preventiveImage2 from "@assets/Preventive_Intervention_2_1773043345526.png";
+import preventiveImage3 from "@assets/Preventive_Intervention_3_1773043345527.png";
+import opportunityImage1 from "@assets/Opportunity_Amplification_1_1773043345524.png";
+import opportunityImage2 from "@assets/Opportunity_Amplification_2_1773043345525.png";
+import opportunityImage3 from "@assets/Opportunity_Amplification_3_1773043345526.png";
+import knowledgeImage1 from "@assets/Knowledge_Bridging_1_1773043345522.png";
+import knowledgeImage2 from "@assets/Knowledge_Bridging_2_1773043345523.png";
+import knowledgeImage3 from "@assets/Knowledge_Bridging_3_1773043345523.png";
 
 interface VisualExample {
   src: string;
@@ -29,7 +41,11 @@ const CATEGORIES = [
     color: "text-blue-400",
     bg: "bg-blue-500/10",
     border: "border-blue-500/20",
-    images: [{ src: nbaImage, caption: "Contextual next-best-action card with recommended steps" }],
+    images: [
+      { src: nbaImage1, caption: "Fraud claim — file dispute and issue temp credit" },
+      { src: nbaImage2, caption: "Mobile deposit — walk through feature setup" },
+      { src: nbaImage3, caption: "Overdraft fee — waive as courtesy for good history" },
+    ],
     oneLiner: "Recommends the single most relevant next step at a decision point.",
     need: "Reduce decision fatigue when multiple paths exist",
     trigger: "A clear decision point where the specialist must choose what to do next",
@@ -68,7 +84,11 @@ const CATEGORIES = [
     color: "text-red-400",
     bg: "bg-red-500/10",
     border: "border-red-500/20",
-    images: [{ src: riskImage, caption: "Compliance gap detected before call close" }],
+    images: [
+      { src: riskImage1, caption: "Reg E dispute timeframe — outside 60-day window" },
+      { src: riskImage2, caption: "Collections disclosure — Mini Miranda required" },
+      { src: riskImage3, caption: "Authentication failed — additional verification needed" },
+    ],
     oneLiner: "Alerts when required steps are missing or a risk threshold is crossed.",
     need: "Prevent compliance violations and costly errors",
     trigger: "A required step is about to be skipped or a compliance threshold is crossed",
@@ -81,7 +101,11 @@ const CATEGORIES = [
     color: "text-orange-400",
     bg: "bg-orange-500/10",
     border: "border-orange-500/20",
-    images: [{ src: healthImage, caption: "Live sentiment trend during an active call" }],
+    images: [
+      { src: healthImage1, caption: "Call going well — positive sentiment, good time for feedback" },
+      { src: healthImage2, caption: "Customer losing patience — impatient sentiment, needs attention" },
+      { src: healthImage3, caption: "Escalation likely — angry sentiment, immediate action needed" },
+    ],
     oneLiner: "Monitors interaction quality and flags negative trends as they develop.",
     need: "Course-correct before an interaction deteriorates",
     trigger: "Sentiment or quality trends negatively during a live conversation",
@@ -107,7 +131,11 @@ const CATEGORIES = [
     color: "text-amber-400",
     bg: "bg-amber-500/10",
     border: "border-amber-500/20",
-    images: [{ src: preventiveImage, caption: "Escalation risk from repeated contact and rising frustration" }],
+    images: [
+      { src: preventiveImage1, caption: "Supervisor request — acknowledge concern and offer resolution" },
+      { src: preventiveImage2, caption: "Charge-off risk — present settlement before it's too late" },
+      { src: preventiveImage3, caption: "Account closure warning — retention needed" },
+    ],
     oneLiner: "Anticipates and helps prevent negative outcomes before they occur.",
     need: "Stop escalations, repeat contacts, or trust breakdowns before they happen",
     trigger: "Early signals suggest a negative outcome is likely — rising frustration, repeated contact, or pattern mismatch",
@@ -120,7 +148,11 @@ const CATEGORIES = [
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
     border: "border-emerald-500/20",
-    images: [{ src: opportunityImage, caption: "Unused feature detected after successful resolution" }],
+    images: [
+      { src: opportunityImage1, caption: "Cross-sell — pre-approved credit card for checking customer" },
+      { src: opportunityImage2, caption: "Expansion — savings account for high-balance customer" },
+      { src: opportunityImage3, caption: "Retention — overdraft protection to save on fees" },
+    ],
     oneLiner: "Improves the customer's experience beyond baseline resolution.",
     need: "Elevate outcomes when there's a clear opportunity to help further",
     trigger: "Core issue resolved and an opportunity to meaningfully improve the experience is detected",
@@ -133,7 +165,11 @@ const CATEGORIES = [
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
     border: "border-cyan-500/20",
-    images: [{ src: knowledgeImage, caption: "Updated refund policy surfaced during live interaction" }],
+    images: [
+      { src: knowledgeImage1, caption: "Chargeback process — dispute procedure and timeframes" },
+      { src: knowledgeImage2, caption: "Password reset — step-by-step mobile app procedure" },
+      { src: knowledgeImage3, caption: "Collections payment options — plan policies and authority" },
+    ],
     oneLiner: "Surfaces the right policy or process at the moment it's needed.",
     need: "Fill gaps in recall or training for complex or evolving procedures",
     trigger: "Specialist encounters a complex, updated, or infrequently used policy during a live interaction",
