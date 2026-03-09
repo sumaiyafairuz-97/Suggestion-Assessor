@@ -9,15 +9,21 @@ import { Card } from "@/components/ui/card";
 import nbaImage1 from "@assets/Next_Best_Action_1_1773043345528.png";
 import nbaImage2 from "@assets/Next_Best_Action-2_1773043345529.png";
 import nbaImage3 from "@assets/Next_Best_Action_3_1773043345529.png";
-import cgImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
-import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
+import cgImage1 from "@assets/Conversational_Guidance_1_1773043776246.png";
+import cgImage2 from "@assets/Conversational_Guidance_2_1773043776246.png";
+import cgImage3 from "@assets/Conversational_Guidance_3_1773043776247.png";
+import insightImage1 from "@assets/Intelligent_Contextual_Insight_1_1773043776247.png";
+import insightImage2 from "@assets/Intelligent_Contextual_Insight_2_1773043776247.png";
+import insightImage3 from "@assets/Intelligent_Contextual_Insight_3_1773043776244.png";
 import riskImage1 from "@assets/Risk_&_Compliance_Guardrail_1_1773043345528.png";
 import riskImage2 from "@assets/Risk_&_Compliance_Guardrail_2_1773043345528.png";
 import riskImage3 from "@assets/Risk_&_Compliance_Guardrail_3_1773043345528.png";
 import healthImage1 from "@assets/Real-Time_Call_Health_Indicator_1_1773043345527.png";
 import healthImage2 from "@assets/Real-Time_Call_Health_Indicator_2_1773043345527.png";
 import healthImage3 from "@assets/Real-Time_Call_Health_Indicator_3_1773043345527.png";
-import coachingImage from "@assets/Post‑Call_Coaching_Insight_1770888912322.png";
+import coachingImage1 from "@assets/Post-Call_Coaching_1_1773043776244.png";
+import coachingImage2 from "@assets/Post-Call_Coaching_2_1773043776245.png";
+import coachingImage3 from "@assets/Post-Call_Coaching_3_1773043776246.png";
 import preventiveImage1 from "@assets/Preventive_Intervention_1_1773043345526.png";
 import preventiveImage2 from "@assets/Preventive_Intervention_2_1773043345526.png";
 import preventiveImage3 from "@assets/Preventive_Intervention_3_1773043345527.png";
@@ -58,7 +64,11 @@ const CATEGORIES = [
     color: "text-violet-400",
     bg: "bg-violet-500/10",
     border: "border-violet-500/20",
-    images: [{ src: cgImage, caption: "Conversational guidance prompt with suggested phrasing" }],
+    images: [
+      { src: cgImage1, caption: "Frustrated customer — empathetic de-escalation phrasing" },
+      { src: cgImage2, caption: "Fee confusion — clear and simple explanation" },
+      { src: cgImage3, caption: "Collections conversation — respectful, solution-focused tone" },
+    ],
     oneLiner: "Suggests phrasing, tone, or empathy cues during sensitive moments.",
     need: "Navigate emotionally charged or confusing conversations",
     trigger: "Frustration, confusion, or sensitive language detected in the conversation",
@@ -71,7 +81,11 @@ const CATEGORIES = [
     color: "text-teal-400",
     bg: "bg-teal-500/10",
     border: "border-teal-500/20",
-    images: [{ src: insightImage, caption: "Synthesized insight from usage patterns and sentiment" }],
+    images: [
+      { src: insightImage1, caption: "Payment pattern change — possible hardship detected" },
+      { src: insightImage2, caption: "Digital banking opportunity — high call volume, no app usage" },
+      { src: insightImage3, caption: "Unusual spending alert — verify with customer" },
+    ],
     oneLiner: "Synthesizes multiple data points into a meaningful interpretation.",
     need: "Understand what a situation means, not just what it is",
     trigger: "Multiple data points combine into a pattern that requires interpretation",
@@ -118,7 +132,11 @@ const CATEGORIES = [
     color: "text-indigo-400",
     bg: "bg-indigo-500/10",
     border: "border-indigo-500/20",
-    images: [{ src: coachingImage, caption: "Post-call feedback on objection handling" }],
+    images: [
+      { src: coachingImage1, caption: "Excellent fraud handling — strong empathy, score 94" },
+      { src: coachingImage2, caption: "Fee dispute needs improvement — missed de-escalation, score 68" },
+      { src: coachingImage3, caption: "Strong collections call — compliance met, score 91" },
+    ],
     oneLiner: "Offers reflective, actionable feedback after an interaction is complete.",
     need: "Support continuous improvement through personalized coaching",
     trigger: "After the interaction is complete, during reflection or review",

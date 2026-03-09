@@ -9,15 +9,21 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import nbaImage1 from "@assets/Next_Best_Action_1_1773043345528.png";
 import nbaImage2 from "@assets/Next_Best_Action-2_1773043345529.png";
 import nbaImage3 from "@assets/Next_Best_Action_3_1773043345529.png";
-import cgImage from "@assets/Conversational_Guidance_Prompt_1770888912320.png";
-import insightImage from "@assets/Intelligent_Contextual_Insight_1770888912321.png";
+import cgImage1 from "@assets/Conversational_Guidance_1_1773043776246.png";
+import cgImage2 from "@assets/Conversational_Guidance_2_1773043776246.png";
+import cgImage3 from "@assets/Conversational_Guidance_3_1773043776247.png";
+import insightImage1 from "@assets/Intelligent_Contextual_Insight_1_1773043776247.png";
+import insightImage2 from "@assets/Intelligent_Contextual_Insight_2_1773043776247.png";
+import insightImage3 from "@assets/Intelligent_Contextual_Insight_3_1773043776244.png";
 import riskImage1 from "@assets/Risk_&_Compliance_Guardrail_1_1773043345528.png";
 import riskImage2 from "@assets/Risk_&_Compliance_Guardrail_2_1773043345528.png";
 import riskImage3 from "@assets/Risk_&_Compliance_Guardrail_3_1773043345528.png";
 import healthImage1 from "@assets/Real-Time_Call_Health_Indicator_1_1773043345527.png";
 import healthImage2 from "@assets/Real-Time_Call_Health_Indicator_2_1773043345527.png";
 import healthImage3 from "@assets/Real-Time_Call_Health_Indicator_3_1773043345527.png";
-import coachingImage from "@assets/Post‑Call_Coaching_Insight_1770888912322.png";
+import coachingImage1 from "@assets/Post-Call_Coaching_1_1773043776244.png";
+import coachingImage2 from "@assets/Post-Call_Coaching_2_1773043776245.png";
+import coachingImage3 from "@assets/Post-Call_Coaching_3_1773043776246.png";
 import preventiveImage1 from "@assets/Preventive_Intervention_1_1773043345526.png";
 import preventiveImage2 from "@assets/Preventive_Intervention_2_1773043345526.png";
 import preventiveImage3 from "@assets/Preventive_Intervention_3_1773043345527.png";
@@ -39,8 +45,16 @@ const IMAGE_MAP: Record<string, VisualExample[]> = {
     { src: nbaImage2, caption: "Mobile deposit — walk through feature setup" },
     { src: nbaImage3, caption: "Overdraft fee — waive as courtesy for good history" },
   ],
-  phrasing_bubble: [{ src: cgImage, caption: "Conversational guidance prompt with suggested phrasing" }],
-  insight_panel: [{ src: insightImage, caption: "Synthesized insight from usage patterns and sentiment" }],
+  phrasing_bubble: [
+    { src: cgImage1, caption: "Frustrated customer — empathetic de-escalation phrasing" },
+    { src: cgImage2, caption: "Fee confusion — clear and simple explanation" },
+    { src: cgImage3, caption: "Collections conversation — respectful, solution-focused tone" },
+  ],
+  insight_panel: [
+    { src: insightImage1, caption: "Payment pattern change — possible hardship detected" },
+    { src: insightImage2, caption: "Digital banking opportunity — high call volume, no app usage" },
+    { src: insightImage3, caption: "Unusual spending alert — verify with customer" },
+  ],
   alert: [
     { src: riskImage1, caption: "Reg E dispute timeframe — outside 60-day window" },
     { src: riskImage2, caption: "Collections disclosure — Mini Miranda required" },
@@ -51,7 +65,11 @@ const IMAGE_MAP: Record<string, VisualExample[]> = {
     { src: healthImage2, caption: "Customer losing patience — impatient sentiment, needs attention" },
     { src: healthImage3, caption: "Escalation likely — angry sentiment, immediate action needed" },
   ],
-  coaching_card: [{ src: coachingImage, caption: "Post-call feedback on objection handling" }],
+  coaching_card: [
+    { src: coachingImage1, caption: "Excellent fraud handling — strong empathy, score 94" },
+    { src: coachingImage2, caption: "Fee dispute needs improvement — missed de-escalation, score 68" },
+    { src: coachingImage3, caption: "Strong collections call — compliance met, score 91" },
+  ],
   preventive_shield: [
     { src: preventiveImage1, caption: "Supervisor request — acknowledge concern and offer resolution" },
     { src: preventiveImage2, caption: "Charge-off risk — present settlement before it's too late" },
