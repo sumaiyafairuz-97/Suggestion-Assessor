@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
-import { ArrowLeft, Zap, MessageSquareText, BrainCircuit, ShieldAlert, Activity, GraduationCap, Shield, Sparkles, BookOpen, Clock, Target, Eye } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, Zap, MessageSquareText, BrainCircuit, ShieldAlert, Activity, GraduationCap, Shield, Sparkles, BookOpen, Clock, Target, Eye, ChevronLeft, ChevronRight } from "lucide-react";
 import Layout from "@/components/Layout";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -379,6 +380,98 @@ export default function Explore() {
   );
 }
 
+function ImageCarousel({ images, categoryName }: { images: VisualExample[]; categoryName: string }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const slug = categoryName.toLowerCase().replace(/\s+/g, "-");
+
+  const goTo = (index: number) => {
+    setCurrentIndex(index);
+  };
+
+  const prev = () => {
+    setCurrentIndex((i) => (i === 0 ? images.length - 1 : i - 1));
+  };
+
+  const next = () => {
+    setCurrentIndex((i) => (i === images.length - 1 ? 0 : i + 1));
+  };
+
+  return (
+    <div className="mt-5 pt-4 border-t border-border/20">
+      <div className="flex items-center justify-between mb-3">
+        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+          UI Pattern Examples
+        </p>
+        <span className="text-xs text-muted-foreground/60">
+          {currentIndex + 1} / {images.length}
+        </span>
+      </div>
+
+      <div className="relative" data-testid={`carousel-${slug}`}>
+        <div className="overflow-hidden rounded-lg border border-border/30 shadow-lg shadow-black/20">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={currentIndex}
+              src={images[currentIndex].src}
+              alt={`${categoryName} UI pattern — ${images[currentIndex].caption}`}
+              className="w-full block"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              data-testid={`img-category-${slug}-${currentIndex}`}
+            />
+          </AnimatePresence>
+        </div>
+
+        {images.length > 1 && (
+          <>
+            <button
+              onClick={prev}
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 border border-white/10 flex items-center justify-center text-white transition-colors"
+              data-testid={`carousel-prev-${slug}`}
+              aria-label="Previous example"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={next}
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 border border-white/10 flex items-center justify-center text-white transition-colors"
+              data-testid={`carousel-next-${slug}`}
+              aria-label="Next example"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </>
+        )}
+      </div>
+
+      <p className="text-xs text-muted-foreground mt-2" data-testid={`carousel-caption-${slug}`}>
+        {images[currentIndex].caption}
+      </p>
+
+      {images.length > 1 && (
+        <div className="flex items-center justify-center gap-1.5 mt-3">
+          {images.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              className={cn(
+                "w-2 h-2 rounded-full transition-all",
+                i === currentIndex
+                  ? "bg-primary w-4"
+                  : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
+              )}
+              data-testid={`carousel-dot-${slug}-${i}`}
+              aria-label={`Go to example ${i + 1}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function CategoryCard({ category }: { category: typeof CATEGORIES[number] }) {
   const Icon = category.icon;
   return (
@@ -409,27 +502,7 @@ function CategoryCard({ category }: { category: typeof CATEGORIES[number] }) {
       </div>
 
       {category.images && category.images.length > 0 && (
-        <div className="mt-5 pt-4 border-t border-border/20">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-            {category.images.length > 1 ? "UI Patterns" : "UI Pattern"}
-          </p>
-          <div className="flex flex-col gap-4">
-            {category.images.map((example, i) => (
-              <div key={i}>
-                {category.images.length > 1 && (
-                  <p className="text-xs font-medium text-primary/70 mb-2">Example {i + 1}</p>
-                )}
-                <img
-                  src={example.src}
-                  alt={`${category.name} UI pattern — ${example.caption}`}
-                  className="w-full rounded-lg border border-border/30 shadow-lg shadow-black/20"
-                  data-testid={`img-category-${category.name.toLowerCase().replace(/\s+/g, "-")}-${i}`}
-                />
-                <p className="text-xs text-muted-foreground mt-2">{example.caption}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <ImageCarousel images={category.images} categoryName={category.name} />
       )}
 
     </Card>
