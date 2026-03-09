@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft, Zap, MessageSquareText, BrainCircuit, ShieldAlert, Activity, GraduationCap, Shield, Sparkles, BookOpen, AlertTriangle, Clock, Target, Eye } from "lucide-react";
+import { ArrowLeft, Zap, MessageSquareText, BrainCircuit, ShieldAlert, Activity, GraduationCap, Shield, Sparkles, BookOpen, Clock, Target, Eye } from "lucide-react";
 import Layout from "@/components/Layout";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -174,11 +174,6 @@ const SPECTRUM_LEVELS = [
 ];
 
 const GUARDRAILS = [
-  {
-    icon: AlertTriangle,
-    title: "Not everything needs AI",
-    description: "Static documentation, clear UI labels, or well-structured workflows often solve the problem better than a dynamic suggestion.",
-  },
   {
     icon: Clock,
     title: "Timing is everything",
